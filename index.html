@@ -1,579 +1,995 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+  <html> is the root element. Every other element lives inside it.
+  lang="en" tells browsers, search engines, and screen readers
+  that this page is written in English.
+  This matters for spell-checking, translation tools, and
+  assistive technology that adjusts pronunciation accordingly.
+-->
 
 <head>
+<!--
+  ─────────────────────────────────────────────────────────────
+  THE <head> SECTION
+  Contains metadata — information the browser needs to set up
+  the page correctly. None of it is visible to visitors directly.
+  Think of it as the page's behind-the-scenes control panel.
+  ─────────────────────────────────────────────────────────────
+-->
+
   <meta charset="UTF-8">
+  <!--
+    Tells the browser how to decode the characters in this file.
+    UTF-8 covers virtually every character in every language,
+    including symbols like © and em dashes —.
+    Always place this as the VERY FIRST tag inside <head>.
+    If it's missing or misplaced, special characters can
+    appear as garbled symbols (called "mojibake").
+  -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A River Alphabet</title>
+  <!--
+    This tag is the foundation of mobile-responsive design.
+    Without it, mobile browsers pretend the screen is ~980px wide,
+    then zoom out — your page would appear tiny and unreadable.
+    
+    width=device-width  → match the layout width to the actual screen width
+    initial-scale=1.0   → start at 100% zoom (no pinch-zooming needed)
+    
+    With this tag in place, your CSS can do the rest.
+  -->
+
+  <title>Your Name</title>
+  <!--
+    The text in <title> appears in three places:
+      1. The browser tab
+      2. Search engine result headlines
+      3. When someone bookmarks the page
+    
+    For your home page, your name is ideal.
+    Each page on your site should have a unique, descriptive title.
+    
+    EDIT: Replace "Your Name" with your actual name.
+  -->
+
+  <!--
+    ── GOOGLE FONTS ────────────────────────────────────────────
+    We load two custom typefaces from Google Fonts (free service).
+
+    The two <link rel="preconnect"> tags are performance hints.
+    They tell the browser to open a connection to Google's font
+    servers EARLY — before it actually needs the fonts — so they
+    load faster when the request comes.
+
+    The third <link> does the actual loading:
+    
+    · Cormorant Garamond — an elegant, classical serif typeface.
+      Used for your name. The serifs (small strokes at letter ends)
+      and calligraphic feel give it warmth and personality.
+      We load weights 300 (light) and 400 (regular), in both
+      upright and italic forms.
+    
+    · Jost — a clean, geometric sans-serif.
+      Used for navigation, body text, and labels.
+      We load weights 300 (light) and 400 (regular).
+    
+    display=swap → the browser shows a fallback font immediately
+    and "swaps" in Cormorant/Jost once they finish downloading.
+    This prevents invisible text during font load.
+  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
+  <!--
+    ─────────────────────────────────────────────────────────────
+    THE <style> BLOCK
+    Everything here is CSS (Cascading Style Sheets).
+    CSS controls how HTML elements look: colour, font, size,
+    spacing, layout.
 
-    /* ── Colour palette: Tasmanian river landscapes ── */
+    "Cascading" means:
+    · Styles flow DOWN from parent elements to their children
+      (e.g. setting font-family on <body> affects all text)
+    · More SPECIFIC rules override more general ones
+    · Rules written LATER in the file override earlier ones
+      when they have equal specificity
+    ─────────────────────────────────────────────────────────────
+  -->
+
+
+    /* ══════════════════════════════════════════════════════════
+       1. COLOUR PALETTE
+       Inspired by Tasmania's river landscapes:
+       the Franklin and Gordon rivers, their quartzite gorges,
+       tannin-dark water, wet schist rock, fern undergrowth,
+       and the tall pale trunks of mountain ash.
+
+       We define colours as CSS custom properties (variables)
+       on :root so they are available everywhere in the stylesheet.
+
+       :root targets the <html> element — the highest level —
+       making these variables truly global.
+
+       Syntax:
+         Define:  --name: value;
+         Use:     color: var(--name);
+
+       Why variables?
+       · Change a colour in ONE place → updates everywhere
+       · Names like "--tannin" are meaningful; "#1F4A3F" alone is not
+       · Professional, maintainable practice
+    ══════════════════════════════════════════════════════════ */
+
     :root {
-      --mist:       #E3EDEA;
-      --gorge:      #111A17;
-      --tannin:     #1F4A3F;
-      --fern:       #527A5F;
-      --schist:     #7A8E86;
-      --understory: #2E4A39;
+      --mist:       #E3EDEA;   /* pale grey-green — quartzite in morning mist  → page background    */
+      --gorge:      #111A17;   /* near-black, green undertone — deep gorge shadow → headings, title */
+      --tannin:     #1F4A3F;   /* rich dark teal — tannin-stained river water  → accent colour      */
+      --fern:       #527A5F;   /* mid-tone green — riverside ferns              → labels             */
+      --schist:     #7A8E86;   /* muted grey-green — wet metamorphic rock       → secondary text     */
+      --understory: #2E4A39;   /* deep forest green — dense understorey         → body paragraphs    */
     }
 
-    /* ── Reset ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── Base ── */
+    /* ══════════════════════════════════════════════════════════
+       2. CSS RESET
+       Browsers ship with their own default styles that differ
+       between Chrome, Safari, Firefox, etc.
+       We "reset" the most problematic ones to get a consistent
+       starting point across all browsers.
+    ══════════════════════════════════════════════════════════ */
+
+    *, *::before, *::after {
+      /*
+        * targets EVERY element on the page.
+        ::before and ::after are pseudo-elements CSS can generate.
+        This rule applies to all three.
+      */
+      box-sizing: border-box;
+      /*
+        The default CSS box model measures width and height
+        from the content edge — NOT including padding or border.
+        This is counterintuitive and causes many layout bugs.
+
+        box-sizing: border-box changes this:
+        padding and border are INCLUDED in the stated width/height.
+
+        Example:
+          Without: a 300px box with 20px padding is actually 340px wide
+          With:    a 300px box with 20px padding is exactly 300px wide
+
+        This single rule makes layout far more predictable.
+        It is included in almost every professional stylesheet.
+      */
+      margin: 0;
+      padding: 0;
+      /*
+        Browsers add default margins/padding to elements:
+        e.g. <h1> has a large top margin, <p> has bottom margin.
+        Zeroing them here gives us a clean baseline.
+        We add all spacing deliberately below.
+      */
+    }
+
+
+    /* ══════════════════════════════════════════════════════════
+       3. BASE / BODY STYLES
+       Styles on <body> act as page-wide defaults.
+       Because of CSS inheritance, most text and font properties
+       set here "cascade" to every element on the page unless
+       a more specific rule overrides them.
+    ══════════════════════════════════════════════════════════ */
+
     body {
       background-color: var(--mist);
+      /*
+        Sets the page background to our pale misty grey-green.
+        Because we also set min-height: 100vh below, this covers
+        the entire screen even when content is short.
+      */
       color: var(--gorge);
+      /*
+        The default text colour for the whole page.
+        Individual elements can override this (e.g. body text
+        uses --understory instead for a softer hierarchy).
+      */
       font-family: 'Jost', sans-serif;
+      /*
+        Sets the default typeface. Always include a generic
+        fallback after the custom font name:
+        · 'Jost' — our chosen font (loads from Google Fonts)
+        · sans-serif — the browser's default sans-serif
+          (usually Helvetica or Arial) if Jost fails to load
+      */
       font-weight: 300;
+      /* 300 = "light" — thinner strokes than regular (400). */
       font-size: 1rem;
+      /*
+        1rem = the browser's root font size.
+        Most browsers default this to 16px.
+
+        WHY rem instead of px?
+        If a user increases their browser's font size for
+        accessibility, rem-based sizes scale with it.
+        Pixel values are fixed and ignore the user's preference.
+        Using rem respects accessibility settings.
+      */
       line-height: 1.8;
+      /*
+        Line-height controls vertical space between lines of text.
+        1.8 = each line is 1.8× the font size tall.
+        Generous line-height (1.6–1.9) significantly improves
+        readability on screen.
+      */
       min-height: 100vh;
+      /*
+        vh = "viewport height" — 1vh is 1% of the visible browser
+        window height. 100vh = the full visible height.
+        This ensures the background covers the whole screen.
+      */
     }
 
-    /* ── Page container ── */
+
+    /* ══════════════════════════════════════════════════════════
+       4. PAGE CONTAINER
+       A centred column that constrains content width for comfort.
+       Reading long lines of text across a very wide screen
+       is tiring — this keeps it at a comfortable width.
+    ══════════════════════════════════════════════════════════ */
+
     .page {
-      max-width: 680px;
+      /*
+        A class (prefixed with . in CSS) is applied to an HTML
+        element via class="page". It's a reusable style label.
+      */
+      max-width: 720px;
+      /*
+        The column never exceeds 720px wide.
+        On screens wider than 720px, white space appears on both
+        sides. On narrower screens, it shrinks naturally.
+        720px is wide enough for a large profile image to feel
+        generous while keeping text at a comfortable line length.
+      */
       margin: 0 auto;
-      padding: 4rem 2rem 6rem;
+      /*
+        Two values: top & bottom | left & right.
+        "auto" on left and right distributes remaining space
+        equally → centres the column horizontally.
+        This only works when a width or max-width is defined.
+      */
+      padding: 3.5rem 1.5rem 5rem;
+      /*
+        Three values: top | left & right | bottom.
+        Padding adds space INSIDE the element's edges.
+        
+        · 3.5rem top    — breathing room below the browser toolbar
+        · 1.5rem sides  — stops text touching screen edges on mobile
+        · 5rem bottom   — generous space below the last element
+      */
     }
 
-    /* ── Header ── */
-    header { margin-bottom: 3rem; }
 
+    /* ══════════════════════════════════════════════════════════
+       5. HEADER — site name and navigation
+    ══════════════════════════════════════════════════════════ */
+
+    header {
+      margin-bottom: 2.5rem;
+      /*
+        Adds space below the header, before the intro text starts.
+        margin-bottom pushes the NEXT element down.
+      */
+    }
+
+    /* ── Site name (your name as the page title) ── */
     .site-name {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-size: clamp(2.8rem, 9vw, 5rem);
+      /*
+        clamp(minimum, preferred, maximum) is a responsive sizing
+        function — one rule handles all screen sizes:
+        
+        · 2.8rem  — minimum (never smaller, even on a tiny phone)
+        · 9vw     — preferred: 9% of the viewport width.
+                    Scales smoothly as the screen resizes.
+        · 5rem    — maximum (never larger, even on a wide monitor)
+        
+        Without clamp, you'd need separate CSS rules for different
+        screen sizes. clamp does it in one elegant declaration.
+      */
       letter-spacing: 0.02em;
-      line-height: 1.1;
+      /*
+        Slightly open letter-spacing on large display type.
+        "em" is relative to the current font size, so it scales.
+        Subtle spacing makes large type feel more refined.
+      */
+      line-height: 1.05;
+      /*
+        Tighter line-height for display headings — multiple lines
+        of large type look better with less space between them.
+      */
+      color: var(--gorge);
     }
-    .site-name em { font-style: italic; color: var(--tannin); }
 
-    nav { margin-top: 1.5rem; display: flex; gap: 2rem; }
+    .site-name em {
+      /*
+        Descendant selector: styles <em> elements INSIDE .site-name.
+        The space between .site-name and em means "any em that is
+        a descendant of .site-name."
+
+        <em> = emphasis element. By default it renders italic.
+        We use it to give the last name a distinct colour,
+        splitting the name into two visual parts.
+      */
+      font-style: italic;
+      color: var(--tannin);
+      /*
+        Deep tannin-teal italic for the last name.
+        A subtle but memorable typographic signature.
+        EDIT: Remove the <em> tags in the HTML if you'd prefer
+        your full name to appear in the same style.
+      */
+    }
+
+    /* ── Navigation ── */
+    nav {
+      margin-top: 1.25rem;
+      display: flex;
+      /*
+        Flexbox lines items up in a row by default.
+        Perfect for a horizontal navigation bar.
+      */
+      flex-wrap: wrap;
+      /*
+        With five nav items, a narrow mobile screen would cause
+        overflow (items spilling off the edge of the screen).
+        flex-wrap: wrap lets items flow onto a second line instead.
+        The layout adapts automatically — no extra CSS needed.
+      */
+      gap: 0.4rem 1.6rem;
+      /*
+        Two values: row-gap | column-gap.
+        · 0.4rem between rows (used when items wrap to a new line)
+        · 1.6rem between items in the same row
+        
+        Using gap is cleaner than adding margin to each link.
+      */
+    }
+
     nav a {
-      font-size: 0.82rem;
-      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
+      /*
+        Small uppercase text with open letter-spacing is a classic
+        typographic approach for navigation labels.
+        It looks distinct from body text and reads clearly at small sizes.
+      */
       color: var(--schist);
       text-decoration: none;
+      /*
+        Removes the browser's default underline on links.
+        We communicate interactivity through colour change instead.
+      */
       transition: color 0.2s ease;
-    }
-    nav a:hover, nav a.active { color: var(--tannin); }
-
-    /* ── Divider ── */
-    .divider { width: 3rem; height: 1px; background-color: var(--tannin); margin: 3rem 0; }
-
-    /* ── Section label ── */
-    .section-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--fern);
-      margin-bottom: 1.25rem;
+      /*
+        transition animates a CSS property change.
+        Format: property | duration | timing-function.
+        
+        When the user hovers, the colour changes — but rather than
+        snapping instantly, it fades over 0.2 seconds.
+        "ease" = starts and ends gradually (natural-feeling motion).
+        Small details like this make a page feel polished.
+      */
     }
 
-    /* ── Intro sentence ── */
-    .intro-text {
-      font-family: 'Cormorant Garamond', serif;
+    nav a:hover {
+      color: var(--tannin);
+      /*
+        :hover is a pseudo-class — it applies styles when the
+        mouse is positioned over the element.
+      */
+    }
+
+    nav a.active {
+      color: var(--tannin);
       font-weight: 400;
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
-      line-height: 1.55;
-      color: var(--gorge);
-      margin-bottom: 2rem;
+      /*
+        .active is a class we add manually to the current page's
+        nav link (see HTML below). It tells visitors where they are.
+        
+        IMPORTANT: When you create your other pages (about.html,
+        etc.), remember to move class="active" to the correct link
+        on each page. Only one link should have this class at a time.
+      */
     }
 
-    /* ── Body text ── */
-    .body-text { font-size: 1rem; line-height: 1.9; color: var(--understory); }
-    .body-text p + p { margin-top: 1.25rem; }
 
+    /* ══════════════════════════════════════════════════════════
+       6. THIN DIVIDER LINE
+       A short horizontal rule that creates visual separation.
+    ══════════════════════════════════════════════════════════ */
 
-    /* ════════════════════════════════════════════════════
-       PROFILE IMAGE
-       A single image displayed beneath the intro text.
-       Uses <figure> and <figcaption> for proper semantics.
-    ════════════════════════════════════════════════════ */
-
-    .profile-figure {
+    .divider {
+      width: 3rem;
+      height: 1px;
       /*
-        <figure> is a semantic HTML5 element for self-contained media —
-        images, diagrams, code snippets — that is referenced from the
-        main content. We apply styles to it via this class.
+        An element with a height of 1px and a background colour
+        becomes a thin horizontal line (a "hairline rule").
+        Much more elegant than the browser's default <hr> element.
       */
+      background-color: var(--tannin);
       margin: 2.5rem 0;
+    }
+
+
+    /* ══════════════════════════════════════════════════════════
+       7. INTRO TEXT
+       A single paragraph introducing who you are.
+    ══════════════════════════════════════════════════════════ */
+
+    .intro {
+      font-size: clamp(1rem, 2.2vw, 1.1rem);
       /*
-        Margin above and below creates breathing room between the
-        bio text and the image.
+        clamp keeps the text comfortable on both small and large
+        screens. Body text doesn't need as wide a range as headings,
+        so the min and max are closer together.
+      */
+      line-height: 1.85;
+      color: var(--understory);
+      /*
+        Deep forest green — slightly lighter than --gorge.
+        This creates a quiet hierarchy:
+        name (--gorge, largest) > intro (--understory) > details
+        The eye naturally reads the most prominent element first.
+      */
+      max-width: 58ch;
+      /*
+        ch is a unit equal to the width of the "0" character
+        in the current font. 58–75ch is the ideal line length
+        for comfortable reading (the "measure" in typography).
+        
+        Setting this on the paragraph (rather than the whole page)
+        lets the image and other elements still be full width.
       */
     }
 
-    .profile-figure img {
+
+    /* ══════════════════════════════════════════════════════════
+       8. PROFILE IMAGE
+       A large, cinematic image that anchors the page visually.
+       
+       FILE STRUCTURE — how to add your photo:
+       
+       In your GitHub repository, create a folder called "images"
+       in the same location as this index.html file:
+
+         index.html          ← this file
+         about.html
+         river-alphabets.html
+         projects.html
+         contact.html
+         images/
+           └── profile.jpg   ← your photo goes here
+
+       Then update src="images/profile.jpg" in the HTML below
+       to match your actual filename exactly.
+       
+       NOTE: File paths are case-sensitive on GitHub's servers.
+       "Profile.jpg" and "profile.jpg" are treated as different files.
+       Use lowercase filenames to avoid confusion.
+    ══════════════════════════════════════════════════════════ */
+
+    .profile-image-wrapper {
+      margin-top: 3rem;
       /*
-        Targets the <img> element inside .profile-figure.
-        CSS lets you chain selectors like this to be specific about
-        which images you're styling (you might have other images later).
+        Separates the image from the intro text above.
+        We apply margin to the wrapper, not the image itself,
+        to keep the image style rules focused on the image.
       */
-      width: 100%;
+    }
+
+    .profile-image-wrapper img {
       /*
-        Makes the image stretch to fill its container (the .page column).
-        Without this, an image renders at its actual pixel dimensions,
-        which may be far wider than the page.
-      */
-      max-height: 420px;
-      /*
-        Caps the image height so very tall portrait photos don't dominate
-        the page. Adjust this value to your preference.
-      */
-      object-fit: cover;
-      /*
-        When we constrain both width AND height, the image's proportions
-        may not match the box we've defined. object-fit: cover tells the
-        browser to scale and crop the image to fill the box completely,
-        preserving its aspect ratio and never distorting it.
-        Think of it like background-size: cover, but for <img> elements.
-        The image is cropped from the centre by default.
+        Descendant selector: the <img> inside .profile-image-wrapper.
       */
       display: block;
       /*
-        Images are "inline" elements by default, which can create a small
-        gap below them (because inline elements sit on a text baseline).
+        Images are "inline" elements by default.
+        Inline elements sit on a text baseline, which creates a
+        small gap underneath the image (a common source of confusion).
         display: block removes this gap.
+      */
+      width: 100%;
+      /*
+        Makes the image fill the full width of its container.
+        Without this, the image renders at its original pixel size,
+        which may be far wider than your page.
+      */
+      max-height: 75vh;
+      /*
+        Caps the image height at 75% of the visible screen height.
+        This gives the image a cinematic, deliberate presence
+        without pushing all other content below the fold.
+        
+        vh = viewport height. 75vh = 75% of the screen height.
+        EDIT: Adjust this value if you want the image taller or shorter.
+        E.g. 60vh for shorter, 90vh for nearly full-screen.
+      */
+      object-fit: cover;
+      /*
+        When we set both width and max-height, the image's natural
+        proportions may not match that box shape.
+        
+        object-fit: cover tells the browser:
+        "Scale the image to fill the box completely.
+         Maintain the aspect ratio. Crop the excess."
+        
+        The crop is centred by default. You can shift it with
+        object-position — e.g. object-position: top; to show
+        the top of the image instead of the centre.
+        
+        The alternative, object-fit: contain, would fit the whole
+        image inside the box (no cropping) but show empty space
+        on the sides or top/bottom. For a profile image, cover
+        usually looks better.
       */
     }
 
-    .profile-figure figcaption {
+    .profile-image-wrapper figcaption {
       /*
         <figcaption> is the semantic element for an image caption.
         It must be a direct child of <figure>.
-        Screen readers associate it with the image automatically.
+        Screen readers automatically associate it with the image.
       */
       margin-top: 0.6rem;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--schist);
-      letter-spacing: 0.04em;
       font-style: italic;
-      /*
-        A subtle italic caption in schist-grey keeps the image grounded
-        without competing with the body text.
-      */
-    }
-
-
-    /* ════════════════════════════════════════════════════
-       GALLERY
-       A responsive grid of multiple images.
-       To use: add or remove <figure> blocks inside .gallery.
-    ════════════════════════════════════════════════════ */
-
-    .gallery-section {
-      margin-top: 3.5rem;
-      /*
-        Separates the gallery from the bio section above.
-        Using margin-top on the section (rather than margin-bottom on the
-        bio) keeps each section responsible for its own spacing.
-      */
-    }
-
-    .gallery {
-      display: grid;
-      /*
-        CSS Grid is a two-dimensional layout system.
-        It's ideal for image galleries because it handles rows and columns
-        simultaneously, unlike Flexbox which is primarily one-dimensional.
-      */
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      /*
-        This is the key responsive grid rule — it does a lot:
-        - repeat(auto-fill, ...) : create as many columns as will fit
-        - minmax(180px, 1fr)     : each column is at least 180px wide,
-                                   but expands equally to fill available space
-        Result: on wide screens you get 3 columns; on a phone you get 1 or 2.
-        No media queries needed — the grid adapts automatically.
-        EDIT: Change 180px to adjust the minimum column width.
-      */
-      gap: 0.75rem;
-      /*
-        gap sets the space between ALL grid cells (both rows and columns).
-        You can also write gap: row-gap column-gap separately if needed.
-      */
-      margin-top: 1.5rem;
-    }
-
-    .gallery figure {
-      /*
-        Each image in the gallery is wrapped in its own <figure>.
-        margin: 0 removes any default browser margin on <figure>.
-      */
-      margin: 0;
-    }
-
-    .gallery figure img {
-      width: 100%;
-      height: 200px;
-      /*
-        A fixed height makes all gallery images the same size,
-        giving the grid a uniform, intentional look.
-        EDIT: Change 200px to make images taller or shorter.
-      */
-      object-fit: cover;
-      display: block;
-      /*
-        Same reasoning as the profile image above:
-        object-fit: cover fills the box without distortion.
-        display: block removes the inline baseline gap.
-      */
-      transition: opacity 0.25s ease;
-      /*
-        On hover, we'll lower the opacity slightly (see below).
-        The transition makes this a smooth fade rather than an instant change.
-      */
-    }
-
-    .gallery figure img:hover {
-      opacity: 0.85;
-      /*
-        A subtle dimming on hover signals the image is interactive —
-        useful if you later decide to link images to larger versions.
-        The effect is gentle enough not to distract.
-      */
-    }
-
-    .gallery figure figcaption {
-      margin-top: 0.4rem;
-      font-size: 0.72rem;
-      color: var(--schist);
       letter-spacing: 0.03em;
     }
 
 
-    /* ════════════════════════════════════════════════════
-       SOCIAL LINKS
-       Icon links to external profiles.
-       Placed in the footer for a clean, unobtrusive position.
-    ════════════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       9. CONTACT LINKS
+       Text-based links to email, ORCID, and Instagram.
+       Placed at the bottom of the page, before the footer.
+       
+       WHY TEXT LINKS INSTEAD OF ICON-ONLY LINKS?
+       · ORCID doesn't have a widely-recognised standalone icon
+       · Text labels are clearer for all visitors
+       · Easier to understand and maintain as you learn HTML
+       · More accessible — no aria-label tricks needed
+    ══════════════════════════════════════════════════════════ */
 
-    .social-links {
+    .contact-section {
+      margin-top: 3.5rem;
+    }
+
+    .contact-label {
+      /*
+        A small uppercase label above the links, like a section heading.
+        The same style is used consistently throughout the site
+        for all section labels — visual consistency = professionalism.
+      */
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fern);
+      margin-bottom: 1rem;
+    }
+
+    .contact-links {
       display: flex;
-      gap: 1.25rem;
+      flex-wrap: wrap;
+      /*
+        flex-wrap: wrap again — on a narrow screen, three links
+        might wrap to two lines rather than overflowing.
+      */
+      gap: 0.5rem 2rem;
+      /*
+        Generous column gap (2rem) spreads the links apart.
+        Smaller row gap (0.5rem) keeps wrapped lines together.
+      */
       align-items: center;
-      /*
-        align-items: center vertically centres the icons within the flex row,
-        which matters if they have slightly different heights.
-      */
-      margin-bottom: 1.25rem;
     }
 
-    .social-links a {
-      /*
-        Each social link is an <a> wrapping an inline SVG icon.
-      */
+    .contact-links a {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
       color: var(--schist);
-      /*
-        SVG icons inherit their fill colour from the parent element's
-        "color" property when fill="currentColor" is set on the SVG.
-        This means we only need to change color: here to recolour the icon.
-      */
       text-decoration: none;
+      /*
+        We remove the default underline and provide our own
+        styling cue — an underline on hover (see below).
+        This gives more control over exactly how the underline looks.
+      */
       transition: color 0.2s ease;
-      display: flex;
+      border-bottom: 1px solid transparent;
       /*
-        display: flex on the <a> itself centres the SVG icon inside it
-        precisely, removing any whitespace artefacts.
+        A transparent border-bottom creates a placeholder for
+        the underline that appears on hover.
+        
+        Why not just add border-bottom on hover?
+        If we only add the border on hover, the element's height
+        increases by 1px — causing the layout to "jump" slightly.
+        A transparent border takes up the space already,
+        so the underline on hover appears without any layout shift.
       */
     }
 
-    .social-links a:hover { color: var(--tannin); }
-
-    .social-links svg {
-      width: 20px;
-      height: 20px;
+    .contact-links a:hover {
+      color: var(--tannin);
+      border-bottom-color: var(--tannin);
       /*
-        Always set explicit dimensions on inline SVGs.
-        Without them, SVGs can render at unexpected sizes
-        because they default to their internal viewBox dimensions.
-      */
-      fill: currentColor;
-      /*
-        currentColor is a special CSS keyword that means
-        "use whatever color value is on this element or inherited from its parent."
-        Combined with color: var(--schist) on the parent <a>,
-        this means all SVG shapes inside fill with schist-grey,
-        and change to tannin on hover — without any extra CSS.
+        On hover: the text and underline both shift to tannin.
+        Because the border space was already reserved (transparent),
+        the layout doesn't shift when the underline appears.
       */
     }
 
-    /* ── Footer ── */
-    footer {
-      margin-top: 6rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(17, 26, 23, 0.12);
-      font-size: 0.78rem;
+    /* A subtle separator dot between contact links */
+    .contact-links .separator {
       color: var(--schist);
-      letter-spacing: 0.06em;
+      opacity: 0.4;
+      font-size: 0.7rem;
+      /*
+        A decorative element — just a visible dot between the links.
+        We use a <span> in the HTML (not a link) so it's not clickable.
+        opacity: 0.4 makes it present but visually quiet.
+
+        NOTE: On mobile, when links wrap to a new line, the separator
+        may appear at the end of a line. This is a known trade-off
+        of using inline separators. If it bothers you, you can remove
+        the separator spans entirely — the links work fine without them.
+      */
+    }
+
+
+    /* ══════════════════════════════════════════════════════════
+       10. FOOTER
+    ══════════════════════════════════════════════════════════ */
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(17, 26, 23, 0.1);
+      /*
+        rgba(red, green, blue, alpha) — alpha is opacity (0–1).
+        rgba(17, 26, 23, 0.1) is --gorge at 10% opacity:
+        a very faint line that separates the footer without
+        being visually heavy.
+        
+        Using a translucent colour (rather than a fixed grey hex)
+        means the line would still look correct if you change
+        the background colour later.
+      */
+      font-size: 0.75rem;
+      color: var(--schist);
+      letter-spacing: 0.05em;
+    }
+
+
+    /* ══════════════════════════════════════════════════════════
+       11. RESPONSIVE DESIGN — mobile adjustments
+       
+       Media queries let you apply different CSS rules depending
+       on the screen size. Think of them as "if" statements for CSS:
+       "if the screen is narrower than X, use these styles instead."
+       
+       @media (max-width: 480px) means:
+       "apply these rules ONLY when the viewport is 480px wide or less"
+       
+       480px is a common breakpoint for small phones.
+       Our layout is already mostly responsive (clamp, flex-wrap, 
+       100% width images), so only small adjustments are needed here.
+    ══════════════════════════════════════════════════════════ */
+
+    @media (max-width: 480px) {
+
+      .page {
+        padding: 2.5rem 1.25rem 4rem;
+        /*
+          Slightly less padding on small screens to maximise
+          the usable content area.
+        */
+      }
+
+      .profile-image-wrapper img {
+        max-height: 60vh;
+        /*
+          On phones, reduce the image height slightly so the intro
+          text and contact links are still visible without scrolling.
+        */
+      }
+
+      .contact-links .separator {
+        display: none;
+        /*
+          Hide the decorative dots between links on small screens.
+          When links wrap to multiple lines, the separators become
+          confusing (they sit at the end of lines rather than between links).
+          Hiding them keeps the mobile layout clean.
+        */
+      }
+
     }
 
   </style>
 </head>
 
-<body>
-  <div class="page">
 
-    <!-- ── Header ── -->
+<body>
+<!--
+  ─────────────────────────────────────────────────────────────
+  THE <body> SECTION
+  Everything visible to your visitors lives here.
+  
+  HTML ELEMENT TYPES — a useful distinction:
+  
+  · SEMANTIC elements tell the browser (and screen readers)
+    what role the content plays:
+    <header>, <nav>, <main>, <footer>, <figure>, <section>
+    Prefer these wherever HTML provides one.
+  
+  · GENERIC containers have no inherent meaning:
+    <div> (block-level), <span> (inline)
+    Use these only when no semantic element fits,
+    purely to apply CSS styling.
+  ─────────────────────────────────────────────────────────────
+-->
+
+  <div class="page">
+  <!--
+    A generic <div> wrapper with class="page".
+    We use <div> here rather than a semantic element because
+    this is purely a layout container — its job is to centre
+    and constrain the content, not to convey meaning.
+  -->
+
+
+    <!-- ══════════════════════════════════════════════════════
+         HEADER
+         <header> is a semantic element for introductory content.
+         Here it holds your name and the navigation.
+    ══════════════════════════════════════════════════════════ -->
     <header>
-      <h1 class="site-name">A River<em>Alphabet</em></h1>
-      <!-- EDIT: Replace with your name. Remove <em> if you want uniform styling. -->
+
+      <h1 class="site-name">Your <em>Name</em></h1>
+      <!--
+        <h1> is the most important heading on the page.
+        Use only ONE <h1> per page — it represents the page's
+        primary subject. Search engines give it extra weight.
+        
+        Heading levels run h1 (most important) → h6 (least).
+        On subsequent pages (about.html, etc.) the <h1> might
+        be the page title (e.g. "About Me") with your name
+        kept only in the nav / site-name area.
+
+        EDIT: Replace "Your" and "Name" with your actual name.
+        The <em> tag wraps the last name to apply italic tannin styling.
+        Remove <em> tags if you prefer your full name in one style.
+      -->
+
       <nav>
-        <a href="index.html" class="active">About</a>
-        <a href="blog.html">Blog</a>
+      <!--
+        <nav> is a semantic element for navigation links.
+        Screen readers can offer a shortcut to jump directly to
+        navigation, or to skip past it to the main content —
+        the <nav> tag enables both behaviours automatically.
+      -->
+
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="river-alphabets.html">River Alphabets</a>
         <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+
+        <!--
+          <a href="..."> creates a hyperlink. The href attribute
+          is the destination path.
+          
+          These are RELATIVE paths — they point to files in the
+          same folder as this index.html.
+          
+          Your repository should contain these files:
+            index.html              ← Home (this file)
+            about.html              ← About Me
+            river-alphabets.html    ← River Alphabets
+            projects.html           ← Projects
+            contact.html            ← Contact
+          
+          class="active" marks the current page's link.
+          The CSS highlights it in tannin-green.
+          
+          IMPORTANT: When you build each new page, copy this
+          <nav> block into it and move class="active" to the
+          link that matches that page. For example, in about.html:
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About Me</a>
+            ...and so on.
+        -->
+
       </nav>
     </header>
 
-    <div class="divider"></div>
 
-    <!-- ── Main content ── -->
+    <!-- ── Thin decorative divider line ── -->
+    <div class="divider"></div>
+    <!--
+      An empty <div> rendered as a short tannin-coloured line
+      by the .divider CSS class. Purely decorative — it creates
+      a visual pause between the header and the main content.
+    -->
+
+
+    <!-- ══════════════════════════════════════════════════════
+         MAIN CONTENT
+         <main> contains the page's primary, unique content.
+         Use only ONE <main> per page.
+         Screen readers use it to let users skip navigation
+         and jump straight to the content.
+    ══════════════════════════════════════════════════════════ -->
     <main>
 
-      <p class="section-label">About</p>
-
-      <p class="intro-text">
-        A short, memorable sentence that tells visitors who you are
-        and what you care about.
+      <!-- ── Intro paragraph ── -->
+      <p class="intro">
+        This is where your introduction goes — one clear, warm
+        paragraph about who you are, what you do, and what this
+        site is about. Write as though you're talking to someone
+        you've just met. Keep it concise: one paragraph is enough here.
       </p>
-      <!-- EDIT: Replace with your personal hook sentence. -->
-
-      <div class="body-text">
-        <p>
-          This is where your introduction goes. Write a few sentences about
-          yourself — your background, what you do, and what drives you.
-        </p>
-        <p>
-          This second paragraph is a good place to explain what this website
-          is about — what you will write, what you will share, and why
-          visitors should come back.
-        </p>
-        <!-- EDIT: Replace both paragraphs with your actual bio text. -->
-      </div>
+      <!--
+        EDIT: Replace the placeholder text with your actual introduction.
+      -->
 
 
-      <!-- ════════════════════════════════════════════════
+      <!-- ══════════════════════════════════════════════════
            PROFILE IMAGE
-           A single image displayed below the bio text.
+           <figure> is the semantic element for self-contained
+           media — images, diagrams, illustrations — that is
+           referenced from the surrounding content.
+           
+           <figcaption> provides an optional caption.
+           It must be a direct child of <figure> and is
+           automatically associated with the image by screen readers.
+      ══════════════════════════════════════════════════════ -->
+      <figure class="profile-image-wrapper">
 
-           HOW TO USE:
-           1. Create a folder called "images" in your GitHub repository,
-              in the same location as this index.html file.
-           2. Upload your photo into that folder.
-           3. Replace "images/your-photo.jpg" in src="" below with the
-              actual filename (e.g. src="images/profile.jpg").
-
-           FILE ORGANISATION TIP:
-           Keeping images in a subfolder (images/) rather than the root
-           folder is good practice — it keeps your repository tidy.
-           Your file structure will look like:
-             index.html
-             images/
-               your-photo.jpg
-               gallery-1.jpg
-               gallery-2.jpg
-      ═══════════════════════════════════════════════════ -->
-
-      <figure class="profile-figure">
         <img
-          src="images/your-photo.jpg"
-          alt="A description of the photo — e.g. Your Name standing on the bank of the Franklin River."
+          src="images/profile.jpg"
+          alt="Describe what is in this photo — who, where, doing what."
         >
         <!--
-          The <img> element is self-closing (no </img> needed).
+          <img> is a self-closing element (no closing tag needed).
           It has two essential attributes:
 
-          src="..." — the file path to your image.
-            Paths are relative to THIS HTML file's location.
-            "images/your-photo.jpg" means: look in the "images" subfolder
-            next to this file. If your photo is in the same folder as
-            index.html, you'd write src="your-photo.jpg" instead.
+          src="..."
+            The file path to your image, relative to this HTML file.
+            "images/profile.jpg" means: look in the "images" subfolder
+            next to this index.html file.
 
-          alt="..." — alternative text describing the image.
-            This is IMPORTANT for:
-            - Screen readers (used by visually impaired visitors)
-            - Search engines (they can't "see" images)
-            - When the image fails to load (shown as text instead)
-            Write a genuine description of what's in the photo.
-            EDIT: Replace the alt text with an accurate description.
+            EDIT: Replace "profile.jpg" with your actual filename.
+            Common formats: .jpg / .jpeg (photos), .png (graphics),
+            .webp (modern, smaller file size, good browser support).
+
+          alt="..."
+            Alternative text — a genuine written description of the image.
+            This is NOT optional. It matters for:
+            · Screen readers (read aloud to visually impaired visitors)
+            · Search engines (they cannot "see" images)
+            · When the image fails to load (displayed as text instead)
+            
+            Write a real description: who is in the photo, where it was
+            taken, what is happening.
+            EDIT: Replace the placeholder alt text with your own description.
         -->
+
         <figcaption>
-          Your caption here — location, year, or a short note.
-          <!-- EDIT: Replace with your own caption, or delete this line
-               (and the figcaption tags) if you don't want a caption. -->
+          Location or context — a short note about this photo.
         </figcaption>
+        <!--
+          EDIT: Replace with your caption, or delete the
+          <figcaption> element entirely if you don't want one.
+        -->
+
       </figure>
 
 
-      <!-- ════════════════════════════════════════════════
-           PHOTO GALLERY
-           A responsive grid of multiple images.
+      <!-- ══════════════════════════════════════════════════
+           CONTACT LINKS
+           Three text links: email, ORCID, and Instagram.
+           Positioned at the bottom of the main content
+           so visitors can reach you after reading the intro.
+      ══════════════════════════════════════════════════════ -->
+      <div class="contact-section">
 
-           HOW TO USE:
-           - Replace each src="images/gallery-N.jpg" with your actual image paths.
-           - Add more <figure> blocks by copying and pasting the template below.
-           - Remove <figure> blocks you don't need (the grid adjusts automatically).
-           - If you don't want captions, delete the <figcaption> tags.
+        <p class="contact-label">Get in touch</p>
 
-           HIDING THE GALLERY:
-           If you want this page to only show a single profile image for now,
-           you can comment out the entire gallery section by wrapping it like:
-             <!-- your content here - -  >   (remove the spaces around the dashes)
-      ═══════════════════════════════════════════════════ -->
+        <div class="contact-links">
 
-      <section class="gallery-section">
-        <!--
-          <section> is a semantic element for a thematically grouped block
-          of content. Unlike <div>, it implies meaningful structure.
-          Use <section> when the content has its own heading or clear identity
-          within the page. A gallery is a good candidate.
-        -->
-
-        <p class="section-label">Gallery</p>
-
-        <div class="gallery">
+          <a href="mailto:you@example.com">Email</a>
           <!--
-            Each image in the gallery follows this pattern:
-            <figure>
-              <img src="..." alt="...">
-              <figcaption>...</figcaption>  ← optional
-            </figure>
-
-            EDIT: Replace each src and alt with your actual images.
-            Add or remove <figure> blocks freely — the grid adjusts.
+            mailto: links open the user's default email app
+            with your address pre-filled in the To: field.
+            No target="_blank" needed — the email app opens
+            separately in any case.
+            EDIT: Replace "you@example.com" with your actual email.
           -->
 
-          <figure>
-            <img
-              src="images/gallery-1.jpg"
-              alt="Describe what is in this photo."
-            >
-            <figcaption>Caption one</figcaption>
-          </figure>
+          <span class="separator">·</span>
 
-          <figure>
-            <img
-              src="images/gallery-2.jpg"
-              alt="Describe what is in this photo."
-            >
-            <figcaption>Caption two</figcaption>
-          </figure>
+          <a
+            href="https://orcid.org/0000-0000-0000-0000"
+            target="_blank"
+            rel="noopener noreferrer"
+          >ORCID</a>
+          <!--
+            ORCID is a unique researcher identifier — your link
+            will look like: https://orcid.org/0000-0000-0000-0000
+            EDIT: Replace the zeros with your actual ORCID iD.
 
-          <figure>
-            <img
-              src="images/gallery-3.jpg"
-              alt="Describe what is in this photo."
-            >
-            <figcaption>Caption three</figcaption>
-          </figure>
+            target="_blank" opens the link in a new browser tab.
+            This is standard for external links — visitors don't
+            leave your site; the destination opens alongside it.
 
-          <!-- Copy and paste a <figure> block here to add more images. -->
+            rel="noopener noreferrer" is a SECURITY attribute
+            that must always accompany target="_blank".
+            Without it, the opened page can access your page
+            via JavaScript (a known security vulnerability).
+            · noopener  — blocks that access
+            · noreferrer — additionally hides your page URL from
+                           the destination site's analytics
+          -->
+
+          <span class="separator">·</span>
+
+          <a
+            href="https://instagram.com/yourusername"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram</a>
+          <!--
+            EDIT: Replace "yourusername" with your Instagram handle.
+          -->
 
         </div>
-      </section>
+      </div>
+      <!-- End .contact-section -->
 
     </main>
 
 
-    <!-- ── Footer ─────────────────────────────────────────
-         The footer contains two things:
-         1. Social media icon links
-         2. Copyright notice
-         They're stacked vertically inside the footer element.
-    ─────────────────────────────────────────────────────── -->
+    <!-- ══════════════════════════════════════════════════════
+         FOOTER
+         <footer> is a semantic element for closing content:
+         copyright notices, secondary links, credits.
+         Most simple sites have one footer at the page bottom.
+    ══════════════════════════════════════════════════════════ -->
     <footer>
-
-      <!-- ════════════════════════════════════════════════
-           SOCIAL LINKS
-           Each link follows this pattern:
-             <a href="YOUR_PROFILE_URL" aria-label="Platform name">
-               [SVG icon]
-             </a>
-
-           aria-label="..." is an ACCESSIBILITY attribute.
-           Because these links contain only an icon (no visible text),
-           screen readers have nothing to read aloud. aria-label provides
-           a text label that is announced instead (e.g. "GitHub profile").
-           Always include it on icon-only links.
-
-           EDIT: Replace each href="#" with your actual profile URL.
-           Delete any platforms you don't use.
-      ═══════════════════════════════════════════════════ -->
-
-      <div class="social-links">
-
-        <!-- GitHub -->
-        <a href="https://github.com/yourusername" aria-label="GitHub profile" target="_blank" rel="noopener noreferrer">
-          <!--
-            target="_blank" opens the link in a new browser tab.
-            This is conventional for external links — visitors don't
-            leave your site, they just open the destination alongside it.
-
-            rel="noopener noreferrer" is a SECURITY attribute that should
-            always accompany target="_blank". Without it, the opened page
-            can access and potentially manipulate your page via JavaScript.
-            "noopener" blocks that access; "noreferrer" additionally hides
-            the referring URL from the destination site.
-
-            EDIT: Replace "yourusername" with your actual GitHub username.
-          -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!--
-              aria-hidden="true" hides the SVG from screen readers.
-              The accessible name comes from the parent <a>'s aria-label,
-              so the icon itself doesn't need to be announced separately.
-              Without this, screen readers may announce "svg" or read out
-              all the path data — neither is useful.
-            -->
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://linkedin.com/in/yourusername" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer">
-          <!-- EDIT: Replace "yourusername" with your LinkedIn profile handle. -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://instagram.com/yourusername" aria-label="Instagram profile" target="_blank" rel="noopener noreferrer">
-          <!-- EDIT: Replace "yourusername" with your Instagram handle. -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-          </svg>
-        </a>
-
-        <!-- Email -->
-        <a href="mailto:you@example.com" aria-label="Send me an email">
-          <!--
-            mailto: links open the visitor's default email app with your
-            address pre-filled. No target="_blank" needed — the email
-            client opens separately regardless.
-            EDIT: Replace "you@example.com" with your actual email address.
-          -->
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-          </svg>
-        </a>
-
-      </div>
-      <!-- End .social-links -->
-
       <p>© 2026 Your Name</p>
-      <!-- EDIT: Replace "Your Name" with your actual name. -->
-
+      <!--
+        © is an HTML entity — a code for the © symbol.
+        HTML entities always start with & and end with ;
+        They let you use characters that would otherwise confuse
+        the HTML parser (which might misread < as a tag, for example).
+        
+        Other useful entities:
+          &amp;   →  &
+          &lt;    →  <
+          &gt;    →  >
+          &mdash; →  —  (em dash)
+          &nbsp;  →  non-breaking space
+        
+        EDIT: Replace "Your Name" with your actual name.
+      -->
     </footer>
 
   </div>
+  <!-- End .page wrapper -->
+
 </body>
 </html>
