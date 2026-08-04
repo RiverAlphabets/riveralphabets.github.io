@@ -714,8 +714,8 @@
         the <nav> tag enables both behaviours automatically.
       -->
 
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About Me</a>
+        <a href="index.html">Home</a>
+        <a href="about.html class="active"">About Me</a>
         <a href="alphabets.html">River Alphabets</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
