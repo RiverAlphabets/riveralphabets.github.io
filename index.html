@@ -1,59 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
-<!--
-  <html> is the root element. Every other element lives inside it.
-  lang="en" tells browsers, search engines, and screen readers
-  that this page is written in English.
-  This matters for spell-checking, translation tools, and
-  assistive technology that adjusts pronunciation accordingly.
--->
-
+<html class="no-js" lang="en">
 <head>
-<!--
-  ─────────────────────────────────────────────────────────────
-  THE <head> SECTION
-  Contains metadata — information the browser needs to set up
-  the page correctly. None of it is visible to visitors directly.
-  Think of it as the page's behind-the-scenes control panel.
-  ─────────────────────────────────────────────────────────────
--->
-
   <meta charset="UTF-8">
-  <!--
-    Tells the browser how to decode the characters in this file.
-    UTF-8 covers virtually every character in every language,
-    including symbols like © and em dashes —.
-    Always place this as the VERY FIRST tag inside <head>.
-    If it's missing or misplaced, special characters can
-    appear as garbled symbols (called "mojibake").
-  -->
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--
-    This tag is the foundation of mobile-responsive design.
-    Without it, mobile browsers pretend the screen is ~980px wide,
-    then zoom out — your page would appear tiny and unreadable.
-    
-    width=device-width  → match the layout width to the actual screen width
-    initial-scale=1.0   → start at 100% zoom (no pinch-zooming needed)
-    
-    With this tag in place, your CSS can do the rest.
-  -->
-
-  <title>Your Name</title>
-  <!--
-    The text in <title> appears in three places:
-      1. The browser tab
-      2. Search engine result headlines
-      3. When someone bookmarks the page
-    
-    For your home page, your name is ideal.
-    Each page on your site should have a unique, descriptive title.
-    
-    EDIT: Replace "Your Name" with your actual name.
-  -->
-
-  <!--
+  <title>Rory Taylor</title>
+   <!--
     ── GOOGLE FONTS ────────────────────────────────────────────
     We load two custom typefaces from Google Fonts (free service).
 
@@ -83,23 +34,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
-  <!--
-    ─────────────────────────────────────────────────────────────
-    THE <style> BLOCK
-    Everything here is CSS (Cascading Style Sheets).
-    CSS controls how HTML elements look: colour, font, size,
-    spacing, layout.
-
-    "Cascading" means:
-    · Styles flow DOWN from parent elements to their children
-      (e.g. setting font-family on <body> affects all text)
-    · More SPECIFIC rules override more general ones
-    · Rules written LATER in the file override earlier ones
-      when they have equal specificity
-    ─────────────────────────────────────────────────────────────
-  -->
-
-
+  
     /* ══════════════════════════════════════════════════════════
        1. COLOUR PALETTE
        Inspired by Tasmania's river landscapes:
@@ -758,7 +693,7 @@
     ══════════════════════════════════════════════════════════ -->
     <header>
 
-      <h1 class="site-name">Your <em>Name</em></h1>
+      <h1 class="site-name">Rory Taylor</h1>
       <!--
         <h1> is the most important heading on the page.
         Use only ONE <h1> per page — it represents the page's
@@ -769,9 +704,6 @@
         be the page title (e.g. "About Me") with your name
         kept only in the nav / site-name area.
 
-        EDIT: Replace "Your" and "Name" with your actual name.
-        The <em> tag wraps the last name to apply italic tannin styling.
-        Remove <em> tags if you prefer your full name in one style.
       -->
 
       <nav>
@@ -837,16 +769,15 @@
 
       <!-- ── Intro paragraph ── -->
       <p class="intro">
-        This is where your introduction goes — one clear, warm
-        paragraph about who you are, what you do, and what this
-        site is about. Write as though you're talking to someone
-        you've just met. Keep it concise: one paragraph is enough here.
+        Geographer, Environmental planner, Kayaker. 
+
+        I work at the intersection of human-nature relations,biodiversity conservation and climate change for multifunctional and resilient landscapes. 
+        Grounded in the science of sustainability and driven by an ethics of care, I firmly believe that the best solutions to 
+        the sustainability challenges we confront are collaborative, inclusive and locally led.
+
+        Community + connection +  care = just and biodiverse futures.
       </p>
-      <!--
-        EDIT: Replace the placeholder text with your actual introduction.
-      -->
-
-
+      
       <!-- ══════════════════════════════════════════════════
            PROFILE IMAGE
            <figure> is the semantic element for self-contained
@@ -889,7 +820,7 @@
         -->
 
         <figcaption>
-          Location or context — a short note about this photo.
+          Working by and for rivers (Buna, Bosnia & Herzegovina)
         </figcaption>
         <!--
           EDIT: Replace with your caption, or delete the
