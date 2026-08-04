@@ -4,12 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rory Taylor</title>
+   <!--
+    ── GOOGLE FONTS ────────────────────────────────────────────
+    We load two custom typefaces from Google Fonts (free service).
+
+    The two <link rel="preconnect"> tags are performance hints.
+    They tell the browser to open a connection to Google's font
+    servers EARLY — before it actually needs the fonts — so they
+    load faster when the request comes.
+
+    The third <link> does the actual loading:
+    
+    · Cormorant Garamond — an elegant, classical serif typeface.
+      Used for your name. The serifs (small strokes at letter ends)
+      and calligraphic feel give it warmth and personality.
+      We load weights 300 (light) and 400 (regular), in both
+      upright and italic forms.
+    
+    · Jost — a clean, geometric sans-serif.
+      Used for navigation, body text, and labels.
+      We load weights 300 (light) and 400 (regular).
+    
+    display=swap → the browser shows a fallback font immediately
+    and "swaps" in Cormorant/Jost once they finish downloading.
+    This prevents invisible text during font load.
+  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
   
+    /* ══════════════════════════════════════════════════════════
+       1. COLOUR PALETTE
+       Inspired by Tasmania's river landscapes:
+       the Franklin and Gordon rivers, their quartzite gorges,
+       tannin-dark water, wet schist rock, fern undergrowth,
+       and the tall pale trunks of mountain ash.
+
+       We define colours as CSS custom properties (variables)
+       on :root so they are available everywhere in the stylesheet.
+
+       :root targets the <html> element — the highest level —
+       making these variables truly global.
+
+       Syntax:
+         Define:  --name: value;
+         Use:     color: var(--name);
+
+       Why variables?
+       · Change a colour in ONE place → updates everywhere
+       · Names like "--tannin" are meaningful; "#1F4A3F" alone is not
+       · Professional, maintainable practice
+    ══════════════════════════════════════════════════════════ */
+
     :root {
       --birch:      #EDE5D0;   /* pale inner birch bark / dried hornbeam leaves  → page background  */
       --loam:       #1A1108;   /* rich dark humus, wet ancient oak bark → headings, title           */
@@ -19,34 +67,103 @@
       --duff:       #3D2814;   /* forrest floor duff, decomposed leaf matter   → body paragraphs    */
     }
 
-    *, *::before, *::after {
-      
-      box-sizing: border-box;
 
+    /* ══════════════════════════════════════════════════════════
+       2. CSS RESET
+       Browsers ship with their own default styles that differ
+       between Chrome, Safari, Firefox, etc.
+       We "reset" the most problematic ones to get a consistent
+       starting point across all browsers.
+    ══════════════════════════════════════════════════════════ */
+
+    *, *::before, *::after {
+      /*
+        * targets EVERY element on the page.
+        ::before and ::after are pseudo-elements CSS can generate.
+        This rule applies to all three.
+      */
+      box-sizing: border-box;
+      /*
+        The default CSS box model measures width and height
+        from the content edge — NOT including padding or border.
+        This is counterintuitive and causes many layout bugs.
+
+        box-sizing: border-box changes this:
+        padding and border are INCLUDED in the stated width/height.
+
+        Example:
+          Without: a 300px box with 20px padding is actually 340px wide
+          With:    a 300px box with 20px padding is exactly 300px wide
+
+        This single rule makes layout far more predictable.
+        It is included in almost every professional stylesheet.
+      */
       margin: 0;
       padding: 0;
+      /*
+        Browsers add default margins/padding to elements:
+        e.g. <h1> has a large top margin, <p> has bottom margin.
+        Zeroing them here gives us a clean baseline.
+        We add all spacing deliberately below.
+      */
     }
 
 
     /* ══════════════════════════════════════════════════════════
        3. BASE / BODY STYLES
-
+       Styles on <body> act as page-wide defaults.
+       Because of CSS inheritance, most text and font properties
+       set here "cascade" to every element on the page unless
+       a more specific rule overrides them.
     ══════════════════════════════════════════════════════════ */
 
     body {
       background-color: var(--birch);
-
+      /*
+        Sets the page background to our pale misty grey-green.
+        Because we also set min-height: 100vh below, this covers
+        the entire screen even when content is short.
+      */
       color: var(--loam);
-
+      /*
+        The default text colour for the whole page.
+        Individual elements can override this (e.g. body text
+        uses --understory instead for a softer hierarchy).
+      */
       font-family: 'Jost', sans-serif;
-
+      /*
+        Sets the default typeface. Always include a generic
+        fallback after the custom font name:
+        · 'Jost' — our chosen font (loads from Google Fonts)
+        · sans-serif — the browser's default sans-serif
+          (usually Helvetica or Arial) if Jost fails to load
+      */
       font-weight: 300;
+      /* 300 = "light" — thinner strokes than regular (400). */
       font-size: 1rem;
+      /*
+        1rem = the browser's root font size.
+        Most browsers default this to 16px.
 
+        WHY rem instead of px?
+        If a user increases their browser's font size for
+        accessibility, rem-based sizes scale with it.
+        Pixel values are fixed and ignore the user's preference.
+        Using rem respects accessibility settings.
+      */
       line-height: 1.8;
-
+      /*
+        Line-height controls vertical space between lines of text.
+        1.8 = each line is 1.8× the font size tall.
+        Generous line-height (1.6–1.9) significantly improves
+        readability on screen.
+      */
       min-height: 100vh;
-
+      /*
+        vh = "viewport height" — 1vh is 1% of the visible browser
+        window height. 100vh = the full visible height.
+        This ensures the background covers the whole screen.
+      */
     }
 
 
@@ -62,7 +179,7 @@
         A class (prefixed with . in CSS) is applied to an HTML
         element via class="page". It's a reusable style label.
       */
-      max-width: 1080px;
+      max-width: 720px;
       /*
         The column never exceeds 720px wide.
         On screens wider than 720px, white space appears on both
@@ -156,21 +273,60 @@
     nav {
       margin-top: 1.25rem;
       display: flex;
+      /*
+        Flexbox lines items up in a row by default.
+        Perfect for a horizontal navigation bar.
+      */
       flex-wrap: wrap;
+      /*
+        With five nav items, a narrow mobile screen would cause
+        overflow (items spilling off the edge of the screen).
+        flex-wrap: wrap lets items flow onto a second line instead.
+        The layout adapts automatically — no extra CSS needed.
+      */
       gap: 0.4rem 1.6rem;
+      /*
+        Two values: row-gap | column-gap.
+        · 0.4rem between rows (used when items wrap to a new line)
+        · 1.6rem between items in the same row
+        
+        Using gap is cleaner than adding margin to each link.
+      */
     }
 
     nav a {
       font-size: 0.8rem;
       letter-spacing: 0.13em;
       text-transform: uppercase;
+      /*
+        Small uppercase text with open letter-spacing is a classic
+        typographic approach for navigation labels.
+        It looks distinct from body text and reads clearly at small sizes.
+      */
       color: var(--lichen);
       text-decoration: none;
+      /*
+        Removes the browser's default underline on links.
+        We communicate interactivity through colour change instead.
+      */
       transition: color 0.2s ease;
+      /*
+        transition animates a CSS property change.
+        Format: property | duration | timing-function.
+        
+        When the user hovers, the colour changes — but rather than
+        snapping instantly, it fades over 0.2 seconds.
+        "ease" = starts and ends gradually (natural-feeling motion).
+        Small details like this make a page feel polished.
+      */
     }
 
     nav a:hover {
       color: var(--amber);
+      /*
+        :hover is a pseudo-class — it applies styles when the
+        mouse is positioned over the element.
+      */
     }
 
     nav a.active {
@@ -189,11 +345,17 @@
 
     /* ══════════════════════════════════════════════════════════
        6. THIN DIVIDER LINE
+       A short horizontal rule that creates visual separation.
     ══════════════════════════════════════════════════════════ */
 
     .divider {
       width: 3rem;
       height: 1px;
+      /*
+        An element with a height of 1px and a background colour
+        becomes a thin horizontal line (a "hairline rule").
+        Much more elegant than the browser's default <hr> element.
+      */
       background-color: var(--amber);
       margin: 2.5rem 0;
     }
@@ -201,12 +363,24 @@
 
     /* ══════════════════════════════════════════════════════════
        7. INTRO TEXT
+       A single paragraph introducing who you are.
     ══════════════════════════════════════════════════════════ */
 
     .intro {
       font-size: clamp(1rem, 2.2vw, 1.1rem);
+      /*
+        clamp keeps the text comfortable on both small and large
+        screens. Body text doesn't need as wide a range as headings,
+        so the min and max are closer together.
+      */
       line-height: 1.85;
       color: var(--duff);
+      /*
+        Deep forest green — slightly lighter than --gorge.
+        This creates a quiet hierarchy:
+        name (--loam, largest) > intro (--duff) > details
+        The eye naturally reads the most prominent element first.
+      */
       max-width: 58ch;
       /*
         ch is a unit equal to the width of the "0" character
@@ -217,6 +391,7 @@
         lets the image and other elements still be full width.
       */
     }
+
 
     /* ══════════════════════════════════════════════════════════
        8. PROFILE IMAGE
@@ -311,10 +486,18 @@
       font-style: italic;
       letter-spacing: 0.03em;
     }
-*/
+
 
     /* ══════════════════════════════════════════════════════════
        9. CONTACT LINKS
+       Text-based links to email, ORCID, and Instagram.
+       Placed at the bottom of the page, before the footer.
+       
+       WHY TEXT LINKS INSTEAD OF ICON-ONLY LINKS?
+       · ORCID doesn't have a widely-recognised standalone icon
+       · Text labels are clearer for all visitors
+       · Easier to understand and maintain as you learn HTML
+       · More accessible — no aria-label tricks needed
     ══════════════════════════════════════════════════════════ */
 
     .contact-section {
@@ -322,7 +505,11 @@
     }
 
     .contact-label {
-
+      /*
+        A small uppercase label above the links, like a section heading.
+        The same style is used consistently throughout the site
+        for all section labels — visual consistency = professionalism.
+      */
       font-size: 0.7rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -333,9 +520,15 @@
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-
+      /*
+        flex-wrap: wrap again — on a narrow screen, three links
+        might wrap to two lines rather than overflowing.
+      */
       gap: 0.5rem 2rem;
-
+      /*
+        Generous column gap (2rem) spreads the links apart.
+        Smaller row gap (0.5rem) keeps wrapped lines together.
+      */
       align-items: center;
     }
 
@@ -344,13 +537,33 @@
       letter-spacing: 0.08em;
       color: var(--lichen);
       text-decoration: none;
+      /*
+        We remove the default underline and provide our own
+        styling cue — an underline on hover (see below).
+        This gives more control over exactly how the underline looks.
+      */
       transition: color 0.2s ease;
       border-bottom: 1px solid transparent;
+      /*
+        A transparent border-bottom creates a placeholder for
+        the underline that appears on hover.
+        
+        Why not just add border-bottom on hover?
+        If we only add the border on hover, the element's height
+        increases by 1px — causing the layout to "jump" slightly.
+        A transparent border takes up the space already,
+        so the underline on hover appears without any layout shift.
+      */
     }
 
     .contact-links a:hover {
       color: var(--amber);
       border-bottom-color: var(--amber);
+      /*
+        On hover: the text and underline both shift to amber.
+        Because the border space was already reserved (transparent),
+        the layout doesn't shift when the underline appears.
+      */
     }
 
     /* A subtle separator dot between contact links */
@@ -358,6 +571,16 @@
       color: var(--lichen);
       opacity: 0.4;
       font-size: 0.7rem;
+      /*
+        A decorative element — just a visible dot between the links.
+        We use a <span> in the HTML (not a link) so it's not clickable.
+        opacity: 0.4 makes it present but visually quiet.
+
+        NOTE: On mobile, when links wrap to a new line, the separator
+        may appear at the end of a line. This is a known trade-off
+        of using inline separators. If it bothers you, you can remove
+        the separator spans entirely — the links work fine without them.
+      */
     }
 
 
@@ -491,8 +714,8 @@
         the <nav> tag enables both behaviours automatically.
       -->
 
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About Me</a>
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Me</a>
         <a href="alphabets.html">River Alphabets</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html">Contact</a>
@@ -641,10 +864,29 @@
 
     <!-- ══════════════════════════════════════════════════════
          FOOTER
+         <footer> is a semantic element for closing content:
+         copyright notices, secondary links, credits.
+         Most simple sites have one footer at the page bottom.
     ══════════════════════════════════════════════════════════ -->
     <footer>
       <p>© 2026 Rory Taylor</p>
+      <!--
+        © is an HTML entity — a code for the © symbol.
+        HTML entities always start with & and end with ;
+        They let you use characters that would otherwise confuse
+        the HTML parser (which might misread < as a tag, for example).
+        
+        Other useful entities:
+          &amp;   →  &
+          &lt;    →  <
+          &gt;    →  >
+          &mdash; →  —  (em dash)
+          &nbsp;  →  non-breaking space
+        
+        EDIT: Replace "Your Name" with your actual name.
+      -->
     </footer>
+
   </div>
   <!-- End .page wrapper -->
 
