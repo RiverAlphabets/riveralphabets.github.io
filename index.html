@@ -59,12 +59,12 @@
     ══════════════════════════════════════════════════════════ */
 
     :root {
-      --mist:       #E3EDEA;   /* pale grey-green — quartzite in morning mist  → page background    */
-      --gorge:      #111A17;   /* near-black, green undertone — deep gorge shadow → headings, title */
-      --tannin:     #1F4A3F;   /* rich dark teal — tannin-stained river water  → accent colour      */
-      --fern:       #527A5F;   /* mid-tone green — riverside ferns              → labels             */
-      --schist:     #7A8E86;   /* muted grey-green — wet metamorphic rock       → secondary text     */
-      --understory: #2E4A39;   /* deep forest green — dense understorey         → body paragraphs    */
+      --birch:      #EDE5D0;   /* pale inner birch bark / dried hornbeam leaves  → page background  */
+      --loam:       #1A1108;   /* rich dark humus, wet ancient oak bark → headings, title           */
+      --amber:      #A8521E;   /* copper-amber beech leaf at peak colour → accent colour            */
+      --oakwood:    #6B4520;   /* mid warm brown, oak bark and chestnut husks  → labels             */
+      --lichen:     #8C7C64;   /* weathered lichen on old wood, warm greige    → secondary text     */
+      --duff:       #3D2814;   /* forrest floor duff, decomposed leaf matter   → body paragraphs    */
     }
 
 
@@ -118,13 +118,13 @@
     ══════════════════════════════════════════════════════════ */
 
     body {
-      background-color: var(--mist);
+      background-color: var(--birch);
       /*
         Sets the page background to our pale misty grey-green.
         Because we also set min-height: 100vh below, this covers
         the entire screen even when content is short.
       */
-      color: var(--gorge);
+      color: var(--loam);
       /*
         The default text colour for the whole page.
         Individual elements can override this (e.g. body text
@@ -246,7 +246,7 @@
         Tighter line-height for display headings — multiple lines
         of large type look better with less space between them.
       */
-      color: var(--gorge);
+      color: var(--loam);
     }
 
     .site-name em {
@@ -303,7 +303,7 @@
         typographic approach for navigation labels.
         It looks distinct from body text and reads clearly at small sizes.
       */
-      color: var(--schist);
+      color: var(--lichen);
       text-decoration: none;
       /*
         Removes the browser's default underline on links.
@@ -322,7 +322,7 @@
     }
 
     nav a:hover {
-      color: var(--tannin);
+      color: var(--amber);
       /*
         :hover is a pseudo-class — it applies styles when the
         mouse is positioned over the element.
@@ -330,7 +330,7 @@
     }
 
     nav a.active {
-      color: var(--tannin);
+      color: var(--amber);
       font-weight: 400;
       /*
         .active is a class we add manually to the current page's
@@ -356,7 +356,7 @@
         becomes a thin horizontal line (a "hairline rule").
         Much more elegant than the browser's default <hr> element.
       */
-      background-color: var(--tannin);
+      background-color: var(--amber);
       margin: 2.5rem 0;
     }
 
@@ -374,11 +374,11 @@
         so the min and max are closer together.
       */
       line-height: 1.85;
-      color: var(--understory);
+      color: var(--duff);
       /*
         Deep forest green — slightly lighter than --gorge.
         This creates a quiet hierarchy:
-        name (--gorge, largest) > intro (--understory) > details
+        name (--loam, largest) > intro (--duff) > details
         The eye naturally reads the most prominent element first.
       */
       max-width: 58ch;
@@ -482,7 +482,7 @@
       */
       margin-top: 0.6rem;
       font-size: 0.75rem;
-      color: var(--schist);
+      color: var(--lichen);
       font-style: italic;
       letter-spacing: 0.03em;
     }
@@ -513,7 +513,7 @@
       font-size: 0.7rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--fern);
+      color: var(--oakwood);
       margin-bottom: 1rem;
     }
 
@@ -535,7 +535,7 @@
     .contact-links a {
       font-size: 0.85rem;
       letter-spacing: 0.08em;
-      color: var(--schist);
+      color: var(--lichen);
       text-decoration: none;
       /*
         We remove the default underline and provide our own
@@ -557,10 +557,10 @@
     }
 
     .contact-links a:hover {
-      color: var(--tannin);
-      border-bottom-color: var(--tannin);
+      color: var(--amber);
+      border-bottom-color: var(--amber);
       /*
-        On hover: the text and underline both shift to tannin.
+        On hover: the text and underline both shift to amber.
         Because the border space was already reserved (transparent),
         the layout doesn't shift when the underline appears.
       */
@@ -568,7 +568,7 @@
 
     /* A subtle separator dot between contact links */
     .contact-links .separator {
-      color: var(--schist);
+      color: var(--lichen);
       opacity: 0.4;
       font-size: 0.7rem;
       /*
@@ -603,7 +603,7 @@
         the background colour later.
       */
       font-size: 0.75rem;
-      color: var(--schist);
+      color: var(--lichen);
       letter-spacing: 0.05em;
     }
 
@@ -735,7 +735,7 @@
             contact.html            ← Contact
           
           class="active" marks the current page's link.
-          The CSS highlights it in tannin-green.
+          The CSS highlights it in amber.
           
           IMPORTANT: When you build each new page, copy this
           <nav> block into it and move class="active" to the
@@ -752,7 +752,7 @@
     <!-- ── Thin decorative divider line ── -->
     <div class="divider"></div>
     <!--
-      An empty <div> rendered as a short tannin-coloured line
+      An empty <div> rendered as a short amber line
       by the .divider CSS class. Purely decorative — it creates
       a visual pause between the header and the main content.
     -->
@@ -770,10 +770,10 @@
       <!-- ── Intro paragraph ── -->
       <p class="intro">
         Geographer, Environmental planner, Kayaker. </p>
+      
         <p>I work at the intersection of human-nature relations, biodiversity conservation and climate change for multifunctional and resilient landscapes. 
         Grounded in the science of sustainability and driven by an ethics of care, I firmly believe that the best solutions to 
         the sustainability challenges we confront are collaborative, inclusive and locally led.</p>
-        <p>Community + connection +  care = just and biodiverse futures.</p>
       
       <!-- ══════════════════════════════════════════════════
            PROFILE IMAGE
@@ -809,7 +809,7 @@
                 -->
 
         <figcaption>
-          Working by and for nature (in Białowieża forest, Poland).
+          Working with, by and for nature (in Białowieża forest, Poland).
         </figcaption>
 
       </figure>
@@ -821,7 +821,7 @@
 
         <div class="contact-links">
 
-          <a href="www.linkedin.com/in/rory-taylor-a80a7083"
+          <a href="https://www.linkedin.com/in/rory-taylor-a80a7083"
           target="_blank"
           rel="noopener noreferrer"
           >LinkedIn</a>
