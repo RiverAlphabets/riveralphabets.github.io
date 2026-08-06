@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Get in touch with Your Name — contact details and links.">
   <!-- EDIT: Replace "Your Name" with your actual name. -->
 
@@ -28,23 +27,20 @@
 
     /* ══════════════════════════════════════════════════════════
        COLOUR PALETTE — Polish autumn forest
-       Consistent across all pages of the site.
-       Change a value here and it updates everywhere on this page.
     ══════════════════════════════════════════════════════════ */
 
     :root {
-      --birch:   #EDE5D0;  /* pale parchment                  → background  */
-      --loam:    #1A1108;  /* near-black, warm undertone       → headings    */
-      --amber:   #A8521E;  /* copper-amber, beech leaf         → accent      */
-      --oakwood: #6B4520;  /* mid warm brown, oak bark         → labels      */
-      --lichen:  #8C7C64;  /* warm greige, weathered lichen    → muted text  */
-      --duff:    #3D2814;  /* deep warm brown, forest floor    → body text   */
+      --birch:   #EDE5D0;  /* pale parchment        → background  */
+      --loam:    #1A1108;  /* near-black, warm       → headings    */
+      --amber:   #A8521E;  /* copper-amber           → accent      */
+      --oakwood: #6B4520;  /* mid warm brown         → labels      */
+      --lichen:  #8C7C64;  /* warm greige            → muted text  */
+      --duff:    #3D2814;  /* deep warm brown        → body text   */
     }
 
 
     /* ══════════════════════════════════════════════════════════
        RESET & BASE
-       Identical to the other pages — keeps the site consistent.
     ══════════════════════════════════════════════════════════ */
 
     *, *::before, *::after {
@@ -84,10 +80,6 @@
     }
 
     .site-name {
-      /*
-        <p> not <h1> on interior pages — the page's <h1> is
-        "Contact" below. See about.html comments for full explanation.
-      */
       font-family: 'Cormorant Garamond', serif;
       font-weight: 300;
       font-size: clamp(2.8rem, 9vw, 5rem);
@@ -105,10 +97,6 @@
       margin-top: 1.25rem;
       display: flex;
       flex-wrap: wrap;
-      /*
-        flex-wrap: wrap lets the five nav items flow onto a second
-        line on narrow screens rather than overflowing the viewport.
-      */
       gap: 0.4rem 1.6rem;
     }
 
@@ -154,8 +142,6 @@
 
     /* ══════════════════════════════════════════════════════════
        INTRO TEXT
-       One short paragraph. Same style as the homepage intro —
-       consistent across the site.
     ══════════════════════════════════════════════════════════ */
 
     .intro {
@@ -163,84 +149,31 @@
       line-height: 1.85;
       color: var(--duff);
       max-width: 52ch;
-      /*
-        52ch keeps this short intro at a narrower measure than the
-        About Me body text — appropriate for a sentence or two.
-      */
-      margin-bottom: 0;
     }
 
 
     /* ══════════════════════════════════════════════════════════
        CONTACT LIST
-       A semantic <ul> (unordered list) of contact methods.
-
-       NEW ELEMENTS ON THIS PAGE:
-       <ul> — unordered list. Used when order doesn't matter
-              (a list of contact options, not a sequence of steps).
-       <li> — list item. Each contact method is one <li>.
-
-       By default, browsers style <ul> with:
-         · bullet points (list-style)
-         · left indentation (padding-left)
-       We reset both below to get a clean, custom design.
-
-       WHY A LIST AND NOT <div> BLOCKS?
-       Screen readers announce "list, 4 items" when encountering
-       a <ul>, which sets expectations for the visitor. Each <li>
-       is individually navigable. For a set of equivalent options
-       (like contact channels), a list is the correct semantic choice.
     ══════════════════════════════════════════════════════════ */
 
     .contact-list {
       list-style: none;
-      /*
-        Removes the browser's default bullet points.
-        We provide our own visual structure through borders and spacing.
-      */
       margin-top: 3rem;
-      /*
-        More space above the list than is typical between paragraphs.
-        The list is the centrepiece of the page — give it room.
-      */
     }
-
-
-    /* ── Individual contact item ── */
 
     .contact-item {
       padding: 1.75rem 0;
       border-top: 1px solid rgba(26, 17, 8, 0.08);
-      /*
-        A very faint warm line above each item.
-        rgba(26, 17, 8, 0.08) is --loam at 8% opacity — barely visible
-        but enough to create clear separation between rows.
-        Using opacity rather than a fixed grey ensures the line
-        always looks right against the --birch background.
-      */
     }
 
     .contact-item:last-child {
-      /*
-        :last-child targets the final <li> in the list.
-        We add a matching border-bottom to close the list visually —
-        the items sit between two lines, like rows in a table.
-      */
       border-bottom: 1px solid rgba(26, 17, 8, 0.08);
     }
-
 
     /* ── Platform label (e.g. "Email", "LinkedIn") ── */
 
     .contact-item__label {
       display: block;
-      /*
-        <span> is an inline element by default — it would sit on the
-        same line as the link. display: block makes it take up its
-        own full line, stacking above the link below it.
-        This is a common technique for labelling form fields, links,
-        and list items without needing a separate structural element.
-      */
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -249,25 +182,49 @@
     }
 
 
-    /* ── The link itself ── */
+    /* ── Plain text (used for email) ───────────────────────────
+       WHY PLAIN TEXT FOR EMAIL?
+       Displaying email as "example[at]mail.com" instead of a
+       mailto: link is a spam-prevention technique. Bots that
+       scrape websites for email addresses look for the "@" symbol
+       and "mailto:" patterns. Replacing "@" with "[at]" keeps
+       your address human-readable while making it much harder
+       for bots to detect and harvest.
+
+       .contact-item__text is styled identically to
+       .contact-item__link — same font, size, and colour —
+       so the email row looks visually consistent with the
+       other rows, even though it isn't clickable.
+    ═══════════════════════════════════════════════════════════ */
+
+    .contact-item__text {
+      display: inline-block;
+      /*
+        inline-block lets the element sit on one line (like inline)
+        while respecting width and height properties (like block).
+        We use it here so the text doesn't stretch the full row width.
+      */
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      color: var(--duff);
+      /*
+        Same font family, weight, size, and colour as .contact-item__link.
+        The email row looks identical to the link rows — the only
+        difference is that it cannot be clicked.
+      */
+    }
+
+
+    /* ── Clickable text links (LinkedIn, Instagram, ORCID) ── */
 
     .contact-item__link {
       display: inline-flex;
-      /*
-        inline-flex lets this element sit inline (not full-width)
-        while also being a flex container — so the link text and
-        the → arrow sit side by side, vertically centred.
-      */
       align-items: center;
       gap: 0.5rem;
       font-family: 'Cormorant Garamond', serif;
       font-weight: 400;
       font-size: clamp(1.2rem, 3vw, 1.55rem);
-      /*
-        Larger than body text. The link is the most important element
-        on each row — it deserves visual weight.
-        clamp keeps it readable on both mobile and desktop.
-      */
       color: var(--duff);
       text-decoration: none;
       transition: color 0.2s ease;
@@ -278,57 +235,28 @@
     }
 
 
-    /* ── Arrow that slides on hover ── */
+    /* ── Arrow that slides right on hover ── */
 
     .contact-item__arrow {
       display: inline-block;
-      /*
-        display: inline-block is needed for transform to work on
-        an inline element. transform properties (like translateX)
-        only apply to block or inline-block elements — not plain inline.
-      */
       font-style: normal;
       font-family: 'Jost', sans-serif;
       font-size: 0.85em;
-      /*
-        em here is relative to the parent's font size (the link text).
-        0.85em makes the arrow slightly smaller than the link text —
-        a visual cue that it's decorative, not content.
-      */
-      transition: transform 0.25s ease;
       color: var(--amber);
       opacity: 0.7;
-      /*
-        The arrow starts slightly transparent and at rest (no movement).
-        On hover (see below), it slides right and becomes fully opaque.
-      */
+      transition: transform 0.25s ease;
     }
 
     .contact-item__link:hover .contact-item__arrow {
       transform: translateX(5px);
-      /*
-        transform: translateX(5px) moves the element 5px to the right.
-        Combined with the transition on .contact-item__arrow,
-        this creates a smooth sliding animation on hover.
-
-        translateX is part of the CSS transform family:
-        · translateX(n) — move horizontally
-        · translateY(n) — move vertically
-        · scale(n)      — resize
-        · rotate(n)     — rotate
-        Transform is preferred over changing margin/padding for animation
-        because it doesn't affect the surrounding layout — only the
-        visual position of the element shifts, nothing else moves.
-      */
       opacity: 1;
     }
 
 
-    /* ── Optional note below each link ── */
+    /* ── Optional note below each item ── */
 
     .contact-item__note {
       display: block;
-      /* Same as label — forces it onto its own line below the link. */
       margin-top: 0.4rem;
       font-size: 0.78rem;
       color: var(--lichen);
@@ -364,10 +292,6 @@
 
       .contact-item {
         padding: 1.4rem 0;
-        /*
-          Slightly less vertical padding on small screens
-          keeps the list compact without feeling cramped.
-        */
       }
 
     }
@@ -380,16 +304,11 @@
 
   <div class="page">
 
-    <!-- ══════════════════════════════════════════════════════
-         HEADER
-    ══════════════════════════════════════════════════════════ -->
+    <!-- ── Header ── -->
     <header>
 
-      <p class="site-name">Rory Taylor</p>
-      <!--
-        <p> not <h1> — the h1 on this page is "Contact" below.
-        EDIT: Replace with your name.
-      -->
+      <p class="site-name">Your <em>Name</em></p>
+      <!-- EDIT: Replace with your name. -->
 
       <nav>
         <a href="index.html">Home</a>
@@ -397,154 +316,122 @@
         <a href="river-alphabets.html">River Alphabets</a>
         <a href="projects.html">Projects</a>
         <a href="contact.html" class="active">Contact</a>
-        <!--
-          class="active" is on "Contact" because this IS contact.html.
-        -->
       </nav>
 
     </header>
 
     <div class="divider"></div>
 
-
-    <!-- ══════════════════════════════════════════════════════
-         MAIN CONTENT
-    ══════════════════════════════════════════════════════════ -->
+    <!-- ── Main content ── -->
     <main>
 
       <h1 class="page-heading">Contact</h1>
 
       <p class="intro">
-        Let's talk more! Please get in touch below.
+        I welcome correspondence about research, collaboration, and creative work.
+        The best ways to reach me are below.
       </p>
-      <!--
-        EDIT: Replace with your own short intro — one or two sentences.
-        Keep it direct. The list below does the real work.
-      -->
-
+      <!-- EDIT: Replace with your own short intro sentence or two. -->
 
       <!-- ══════════════════════════════════════════════════
            CONTACT LIST
-           Each <li> follows the same structure:
 
-             <li class="contact-item">
-               <span class="contact-item__label">Platform</span>
-               <a class="contact-item__link" href="...">
-                 Link text
-                 <span class="contact-item__arrow" aria-hidden="true">→</span>
-               </a>
-               <span class="contact-item__note">Optional one-liner.</span>
-             </li>
+           WHAT CHANGED FROM THE PREVIOUS VERSION:
+           · Email is now plain text using .contact-item__text
+             (no <a> tag, no href, no arrow) displayed in the
+             format "example[at]mail.com" to deter spam bots.
+           · LinkedIn, Instagram, and ORCID remain as clickable
+             <a> links using .contact-item__link with the
+             sliding arrow on hover.
 
-           EDIT: Update each href, link text, and note.
-           You can delete a <li> block if you don't use that platform,
-           or copy one to add a new contact method.
-
-           NOTE ON CONTACT FORMS:
-           If you later want a form visitors can fill in directly on
-           the page, look into Formspree (formspree.io) — a free service
-           that processes HTML form submissions and forwards them to
-           your email, with no server-side code required. GitHub Pages
-           hosts only static files, so a backend is needed for forms.
+           EDIT: Replace all placeholder values below with
+           your actual details.
       ══════════════════════════════════════════════════ -->
 
       <ul class="contact-list">
 
-        <!-- Email -->
+        <!-- Email — plain text, not a link -->
         <li class="contact-item">
           <span class="contact-item__label">Email</span>
-          <a class="contact-item__link" href="mailto:you@example.com">
-            you@example.com
-            <span class="contact-item__arrow" aria-hidden="true">→</span>
-            <!--
-              aria-hidden="true" hides the arrow from screen readers.
-              It's decorative — the link text already communicates
-              where the link goes. The arrow doesn't add information.
-            -->
-          </a>
+          <span class="contact-item__text">example[at]mail.com</span>
+          <!--
+            No <a> tag here — this is plain, unclickable text.
+            The [at] replaces @ to make the address harder for
+            spam bots to detect and harvest automatically.
+            Human visitors will immediately understand [at] = @.
+            EDIT: Replace with your address in the format:
+            yourname[at]yourdomain.com
+          -->
           <span class="contact-item__note">
             For research enquiries and general correspondence.
           </span>
-          <!--
-            EDIT: Replace "you@example.com" with your email address.
-            Update the note to reflect how you prefer to use email.
-          -->
+          <!-- EDIT: Update or delete this note. -->
         </li>
 
-        <!-- LinkedIn -->
+        <!-- LinkedIn — text link -->
         <li class="contact-item">
           <span class="contact-item__label">LinkedIn</span>
           <a
             class="contact-item__link"
-            href="https://www.linkedin.com/in/rory-taylor-a80a7083"
+            href="https://linkedin.com/in/yourusername"
             target="_blank"
             rel="noopener noreferrer"
           >
-            linkedin.com/in/rory-taylor-a80a7083
+            linkedin.com/in/yourusername
             <span class="contact-item__arrow" aria-hidden="true">→</span>
           </a>
           <span class="contact-item__note">
             Professional background, publications, and updates.
           </span>
-          <!--
-            EDIT: Replace "yourusername" with your LinkedIn handle.
-            target="_blank" opens in a new tab (standard for external links).
-            rel="noopener noreferrer" is a required security companion
-            to target="_blank" — see homepage comments for full explanation.
-          -->
+          <!-- EDIT: Replace "yourusername" with your LinkedIn handle. -->
         </li>
 
-        <!-- ORCID -->
-        <li class="contact-item">
-          <span class="contact-item__label">ORCID</span>
-          <a
-            class="contact-item__link"
-            href="https://orcid.org/0009-0004-7922-6076"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            orcid.org/0009-0004-7922-6076
-            <span class="contact-item__arrow" aria-hidden="true">→</span>
-          </a>
-          <span class="contact-item__note">
-            Research identity, publications, and affiliated works.
-          </span>
-          <!--
-            EDIT: Replace the zeros with your actual ORCID iD.
-            Your ORCID is a unique 16-digit researcher identifier —
-            find yours at orcid.org.
-          -->
-        </li>
-
-        <!-- Instagram -->
+        <!-- Instagram — text link -->
         <li class="contact-item">
           <span class="contact-item__label">Instagram</span>
           <a
             class="contact-item__link"
-            href="https://www.instagram.com/river_alphabets"
+            href="https://instagram.com/yourusername"
             target="_blank"
             rel="noopener noreferrer"
           >
-            @river_alpahbets
+            @yourusername
             <span class="contact-item__arrow" aria-hidden="true">→</span>
           </a>
           <span class="contact-item__note">
             Field work, visual notes, and projects in progress.
           </span>
+          <!-- EDIT: Replace "yourusername" with your Instagram handle. -->
+        </li>
 
+        <!-- ORCID — text link -->
+        <li class="contact-item">
+          <span class="contact-item__label">ORCID</span>
+          <a
+            class="contact-item__link"
+            href="https://orcid.org/0000-0000-0000-0000"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            orcid.org/0000-0000-0000-0000
+            <span class="contact-item__arrow" aria-hidden="true">→</span>
+          </a>
+          <span class="contact-item__note">
+            Research identity, publications, and affiliated works.
+          </span>
+          <!-- EDIT: Replace the zeros with your actual ORCID iD. -->
         </li>
 
       </ul>
-      <!-- End .contact-list -->
 
     </main>
 
     <footer>
-      <p>© 2026 Rory Taylor</p>
+      <p>© 2026 Your Name</p>
+      <!-- EDIT: Replace "Your Name" with your actual name. -->
     </footer>
 
   </div>
-  <!-- End .page -->
 
 </body>
 </html>
