@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio | [Your Name]</title>
-<meta name="description" content="[Meta description.]">
-<meta property="og:title" content="Portfolio | [Your Name]">
+<title>[Project one name] | [Your Name]</title>
+<meta name="description" content="[Meta description for this project.]">
+<meta property="og:title" content="[Project one name] | [Your Name]">
 <meta property="og:type" content="website">
 <!-- TODO IMAGE: add <meta property="og:image" content="https://YOUR-USERNAME.github.io/assets/img/share.jpg"> (1200x630, for link previews) -->
-<!-- TODO IMAGE: add a favicon, e.g. <link rel="icon" href="assets/img/favicon.svg"> -->
+<!-- TODO IMAGE: add a favicon, e.g. <link rel="icon" href="../assets/img/favicon.svg"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,73 +21,76 @@
 
 <!-- HEADER: identical on every page (subpages use ../ in links). Only aria-current changes. -->
 <header class="site"><div class="wrap bar">
-<a class="brand" href="index.html">[Your Name]</a>
-<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html" aria-current="page">Portfolio</a></li><li><a href="cv.html">CV</a></li></ul></nav>
+<a class="brand" href="../index.html">[Your Name]</a>
+<nav aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../portfolio.html" aria-current="true">Portfolio</a></li><li><a href="../cv.html">CV</a></li></ul></nav>
 </div></header>
 
 <main id="main">
 <section class="wrap hero">
-<h1>Portfolio</h1>
-<p class="lede">[One or two sentences on how you approach restoration and community work.]</p>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../portfolio.html">Portfolio</a> / <span aria-current="page">[Project one name]</span></nav>
+<!-- TODO TEXT: every subpage follows this same structure. Delete any section you don't need. -->
+<h1>[Project one name]</h1>
+<p class="lede">[One-sentence summary: the river, the problem, and what changed.]</p>
+<dl class="keyfacts">
+<div><dt>River</dt><dd>[Name]</dd></div>
+<div><dt>Location</dt><dd>[Region, country]</dd></div>
+<div><dt>Year</dt><dd>[Start to end]</dd></div>
+<div><dt>My role</dt><dd>[Role]</dd></div>
+<div><dt>Partners</dt><dd>[Organisations]</dd></div>
+</dl>
+<figure class="hero-img">
+<!-- TODO IMAGE: project hero. Replace the placeholder div with:
+<img src="../assets/img/projects/project-one/hero.webp" alt="DESCRIBE THE SCENE" width="2400" height="1350" fetchpriority="high"> -->
+<div class="ph r169" role="img" aria-label="Image placeholder: project hero">Project hero image (16:9)</div>
+</figure>
 </section>
-<div class="wrap">
-<article class="project">
-<figure>
+<section class="wrap section prose" aria-labelledby="context"><h2 id="context">The river and the problem</h2>
+<p>[Describe the river, its condition and why it needed attention.]</p><figure>
 <!-- TODO IMAGE: replace the placeholder div with:
-<img src="assets/img/projects/project-one/card.webp" alt="DESCRIBE THE PHOTO" width="2000" height="1500" loading="lazy"> -->
-<div class="ph r43" role="img" aria-label="Image placeholder: Project photo">Project photo</div>
+<img src="../assets/img/projects/project-one/context.webp" alt="DESCRIBE THE IMAGE" width="2000" height="1500" loading="lazy"> -->
+<div class="ph r169" role="img" aria-label="Image placeholder: Map or site photo">Map or site photo</div>
+<figcaption>[Caption]</figcaption>
 </figure>
-<div>
-<!-- TODO TEXT: one article per project. Copy this block to add more, and create projects/project-one.html from an existing subpage. -->
-<h2><a href="projects/project-one.html">[Project one name]</a></h2>
-<p class="meta">[River, region] &middot; [Year] &middot; [Your role]</p>
-<dl>
-<dt>The problem</dt><dd>[What was wrong with the river?]</dd>
-<dt>What we did</dt><dd>[Actions, partners, methods.]</dd>
-<dt>The outcome</dt><dd>[Measurable result and what changed.]</dd>
-</dl>
-<p style="margin-top:1rem"><a href="projects/project-one.html">Read the full project</a></p>
-</div>
-</article>
-<article class="project">
-<figure>
+</section>
+<section class="wrap section prose" aria-labelledby="approach"><h2 id="approach">What we did</h2>
+<p>[Methods, actions, timeline and who did what.]</p>
+</section>
+<section class="wrap section prose" aria-labelledby="results"><h2 id="results">What changed</h2>
+<p>[Measured outcomes, before and after.]</p><figure>
 <!-- TODO IMAGE: replace the placeholder div with:
-<img src="assets/img/projects/project-two/card.webp" alt="DESCRIBE THE PHOTO" width="2000" height="1500" loading="lazy"> -->
-<div class="ph r43" role="img" aria-label="Image placeholder: Project photo">Project photo</div>
+<img src="../assets/img/projects/project-one/results.webp" alt="DESCRIBE THE IMAGE" width="2000" height="1500" loading="lazy"> -->
+<div class="ph r169" role="img" aria-label="Image placeholder: Chart or before/after photo">Chart or before/after photo</div>
+<figcaption>[Caption]</figcaption>
 </figure>
-<div>
-<!-- TODO TEXT: one article per project. Copy this block to add more, and create projects/project-two.html from an existing subpage. -->
-<h2><a href="projects/project-two.html">[Project two name]</a></h2>
-<p class="meta">[River, region] &middot; [Year] &middot; [Your role]</p>
-<dl>
-<dt>The problem</dt><dd>[What was wrong with the river?]</dd>
-<dt>What we did</dt><dd>[Actions, partners, methods.]</dd>
-<dt>The outcome</dt><dd>[Measurable result and what changed.]</dd>
-</dl>
-<p style="margin-top:1rem"><a href="projects/project-two.html">Read the full project</a></p>
-</div>
-</article>
-<article class="project">
-<figure>
+</section>
+<section class="wrap section prose" aria-labelledby="people"><h2 id="people">People and partners</h2>
+<p>[Community groups, agencies, landholders, funders.]</p>
+</section>
+<section class="wrap section prose" aria-labelledby="learned"><h2 id="learned">What I learned</h2>
+<p>[Honest reflection: what worked, what did not, what you would change.]</p>
+</section>
+<section class="wrap section prose" aria-labelledby="resources"><h2 id="resources">Resources</h2>
+<ul class="resources">
+<li><a href="../assets/docs/projects/project-one/report.pdf">[Report title] (PDF)</a></li>
+<li><a href="https://example.org/">[Partner page or news story]</a></li>
+</ul>
+</section>
+<section class="wrap section prose" aria-labelledby="gallery"><h2 id="gallery">Gallery</h2>
+<div class="gallery"><figure>
 <!-- TODO IMAGE: replace the placeholder div with:
-<img src="assets/img/projects/project-three/card.webp" alt="DESCRIBE THE PHOTO" width="2000" height="1500" loading="lazy"> -->
-<div class="ph r43" role="img" aria-label="Image placeholder: Project photo">Project photo</div>
-</figure>
-<div>
-<!-- TODO TEXT: one article per project. Copy this block to add more, and create projects/project-three.html from an existing subpage. -->
-<h2><a href="projects/project-three.html">[Project three name]</a></h2>
-<p class="meta">[River, region] &middot; [Year] &middot; [Your role]</p>
-<dl>
-<dt>The problem</dt><dd>[What was wrong with the river?]</dd>
-<dt>What we did</dt><dd>[Actions, partners, methods.]</dd>
-<dt>The outcome</dt><dd>[Measurable result and what changed.]</dd>
-</dl>
-<p style="margin-top:1rem"><a href="projects/project-three.html">Read the full project</a></p>
-</div>
-</article>
-</div>
-<div class="wrap">
-<a class="next" href="cv.html"><span>Next, the record</span><strong>CV</strong></a></div>
+<img src="../assets/img/projects/project-one/gallery-1.webp" alt="DESCRIBE THE PHOTO" width="2000" height="1500" loading="lazy"> -->
+<div class="ph r43" role="img" aria-label="Image placeholder: Photo">Photo</div>
+</figure><figure>
+<!-- TODO IMAGE: replace the placeholder div with:
+<img src="../assets/img/projects/project-one/gallery-2.webp" alt="DESCRIBE THE PHOTO" width="2000" height="1500" loading="lazy"> -->
+<div class="ph r43" role="img" aria-label="Image placeholder: Photo">Photo</div>
+</figure></div>
+</section>
+<div class="wrap"><nav class="pn" aria-label="Project navigation">
+<a href="../portfolio.html"><span>Back to</span><strong>Portfolio</strong></a>
+<a class="fwd" href="project-two.html"><span>Next project</span><strong>[Project two name]</strong></a>
+</nav></div>
+
 </main>
 
 <!-- SOCIAL BANNER: identical on every page. -->
