@@ -1,1 +1,119 @@
 # one shared style sheet
+/* ---------- Tokens (palette B "Billabong at dawn" + Fraunces/Inter) ---------- */
+:root{
+  --bg:#FBF8F2; --deep:#12343B; --euc:#6F8F72; --ochre:#C98A3B; --mist:#DCE6E2;
+  --muted:#3F5559; --rule:#D9D3C4;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  --wrap:1120px; --pad:clamp(1.25rem,4vw,2.5rem); --gap:clamp(3.5rem,8vw,7rem);
+}
+/* NOTE: ochre and eucalypt fail contrast as text on cream. Use them for rules, underlines and fills only. */
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--deep);font:1.0625rem/1.65 var(--sans)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--deep)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:-.01em;margin:0 0 .6em}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);max-width:17ch}
+h2{font-size:clamp(1.75rem,3.4vw,2.5rem)}
+h3{font-size:1.375rem}
+p{margin:0 0 1.1em;max-width:66ch}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.section{padding-top:var(--gap)}
+.lede{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.5;color:var(--muted)}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-999px;background:var(--deep);color:var(--bg);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:1rem;top:1rem}
+
+/* ---------- Flow line: a river that fills as you scroll (sage at source, deep at sea) ---------- */
+.flow{position:fixed;inset:0 auto 0 0;width:4px;background:var(--mist);z-index:40;pointer-events:none}
+.flow::after{content:"";position:absolute;inset:0 0 auto 0;height:calc(var(--p,0)*100%);
+  background:color-mix(in srgb,var(--euc) calc((1 - var(--p,0))*100%),var(--deep))}
+
+/* ---------- Header ---------- */
+.site{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem}
+.brand{font:600 1.25rem var(--serif);text-decoration:none}
+.site ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;list-style:none;margin:0;padding:0}
+.site nav a{text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+.site nav a:hover{border-color:var(--euc)}
+.site nav a[aria-current="page"]{border-color:var(--ochre)}
+
+/* ---------- Image slots ---------- */
+figure{margin:0}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.ph{display:grid;place-items:center;text-align:center;padding:1rem;min-height:14rem;background:var(--mist);
+  border:1px dashed var(--euc);color:var(--muted);font-size:.9rem}
+.r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9}.r219{aspect-ratio:21/9}.r34{aspect-ratio:3/4}
+figure img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- Home ---------- */
+.hero{padding-top:clamp(2.5rem,6vw,5rem)}
+.hero-img{margin-top:clamp(2rem,5vw,3.5rem)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:0;padding:0;list-style:none;
+  border-top:2px solid var(--ochre);padding-top:1.5rem}
+.facts strong{display:block;font:600 2.25rem/1.1 var(--serif)}
+.facts span{font-size:.95rem;color:var(--muted)}
+.routes{list-style:none;margin:0;padding:0}
+.routes a{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:1rem 2rem;padding:1.4rem 0;
+  border-top:1px solid var(--rule);text-decoration:none}
+.routes li:last-child a{border-bottom:1px solid var(--rule)}
+.routes strong{font:600 1.5rem var(--serif)}
+.routes a:hover strong{text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px}
+
+/* ---------- Portfolio ---------- */
+.project{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;margin-top:var(--gap)}
+.project:nth-of-type(even) figure{order:2}
+.meta{font-size:.95rem;color:var(--muted);margin-bottom:1rem}
+.project dl{margin:1rem 0 0}
+.project dt{font-weight:600;margin-top:.6rem}
+.project dd{margin:0;max-width:60ch}
+
+/* ---------- Publications ---------- */
+.year{display:grid;grid-template-columns:7rem 1fr;gap:1rem 2rem;margin-top:var(--gap);padding-top:1.25rem;border-top:2px solid var(--euc)}
+.year h2{font-size:2rem;margin:0}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding-bottom:1.75rem}
+.pubs .plain{color:var(--muted)}
+.pubs .links{font-size:.95rem}
+
+/* ---------- CV ---------- */
+.cv-sec{margin-top:var(--gap)}
+.cv-sec dl{display:grid;grid-template-columns:8rem 1fr;gap:0 2rem;margin:0;border-left:2px solid var(--euc);padding-left:1.5rem}
+.cv-sec dt{color:var(--muted);font-size:.95rem;padding-top:.15rem}
+.cv-sec dd{margin:0 0 1.6rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;background:var(--deep);color:var(--bg);text-decoration:none;font-weight:600}
+.btn:hover{background:#0B2328}
+
+/* ---------- Next-page link ---------- */
+.next{display:block;margin-top:var(--gap);padding:2.5rem 0;border-top:1px solid var(--rule);text-decoration:none}
+.next span{display:block;color:var(--muted);font-size:.95rem}
+.next strong{font:600 clamp(2rem,5vw,3.25rem) var(--serif);text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:3px;text-underline-offset:.15em}
+.next:hover strong{text-decoration-color:var(--deep)}
+
+/* ---------- Social banner ---------- */
+.social{background:var(--deep);color:var(--bg);padding:1.75rem 0}
+.social .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.social p{margin:0;font-size:.95rem}
+.social ul{display:flex;gap:.5rem;list-style:none;margin:0;padding:0}
+.social a{display:grid;place-items:center;width:44px;height:44px;color:var(--bg)}
+.social a:hover{color:var(--ochre)}
+.social :focus-visible{outline-color:var(--bg)}
+.ico{width:24px;height:24px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ico-orcid{--i:url(../img/icons/orcid.svg)}
+.ico-linkedin{--i:url(../img/icons/linkedin.svg)}
+.ico-instagram{--i:url(../img/icons/instagram.svg)}
+
+/* ---------- Small screens ---------- */
+@media (max-width:760px){
+  .about,.project,.routes a,.year,.cv-sec dl{grid-template-columns:1fr}
+  .project:nth-of-type(even) figure{order:0}
+  .facts{grid-template-columns:1fr}
+  .cv-sec dt{padding-top:0}.cv-sec dd{margin-bottom:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.flow,.social,.site nav,.next{display:none}body{background:#fff}}
