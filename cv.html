@@ -19,10 +19,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="flow" aria-hidden="true"></div>
 
-<!-- HEADER: identical on every page. Only aria-current changes. -->
+<!-- HEADER: identical on every page (subpages use ../ in links). Only aria-current changes. -->
 <header class="site"><div class="wrap bar">
 <a class="brand" href="index.html">[Your Name]</a>
-<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="publications.html">Publications</a></li><li><a href="cv.html" aria-current="page">Curriculum Vitae</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="cv.html" aria-current="page">CV</a></li></ul></nav>
 </div></header>
 
 <main id="main">
@@ -30,22 +30,37 @@
 <h1>CV</h1>
 <p class="lede">[Two-line professional summary.]</p>
 <!-- TODO: save your CV as assets/docs/cv.pdf -->
-<p><a class="btn" href="assets/docs/cv.pdf">Download CV (PDF)</a></p>
+<p><a class="btn" href="assets/docs/cv.pdf">Download CV (PDF)</a> &nbsp; <a href="#publications">Jump to publications</a></p>
 </section>
-<section class="wrap cv-sec" aria-labelledby="experience"><h2 id="experience">Experience</h2>
+<section class="wrap cv-sec" id="experience" aria-labelledby="experience-h"><h2 id="experience-h">Experience</h2>
 <dl>
 <dt>[Years]</dt><dd><strong>[Role or degree, Organisation]</strong><br>[One line on what you did or achieved.]</dd>
 <dt>[Years]</dt><dd><strong>[Role or degree, Organisation]</strong><br>[One line on what you did or achieved.]</dd>
 </dl></section>
-<section class="wrap cv-sec" aria-labelledby="education"><h2 id="education">Education</h2>
+<section class="wrap cv-sec" id="education" aria-labelledby="education-h"><h2 id="education-h">Education</h2>
 <dl>
 <dt>[Years]</dt><dd><strong>[Role or degree, Organisation]</strong><br>[One line on what you did or achieved.]</dd>
 </dl></section>
-<section class="wrap cv-sec" aria-labelledby="skills"><h2 id="skills">Skills</h2>
+<section class="wrap cv-sec" id="publications" aria-labelledby="publications-h"><h2 id="publications-h">Publications</h2>
+<p class="muted">[One sentence on your research focus.] Full record on <a href="https://orcid.org/0000-0000-0000-0000" rel="me noopener">ORCID</a>.</p>
+<!-- TODO TEXT: one dt/dd pair per publication, newest first. Copy the pair below to add more. -->
+<dl>
+<dt>[Year]</dt><dd>
+<p>[Authors (Year). <em>Title.</em> Journal or publisher, volume, pages.]</p>
+<p class="plain">[One plain-language sentence on what it found, for non-specialists.]</p>
+<p class="links"><a href="https://doi.org/">DOI</a> &middot; <a href="assets/docs/paper.pdf">PDF</a></p>
+</dd>
+<dt>[Year]</dt><dd>
+<p>[Authors (Year). <em>Title.</em> Journal or publisher, volume, pages.]</p>
+<p class="plain">[One plain-language sentence on what it found, for non-specialists.]</p>
+<p class="links"><a href="https://doi.org/">DOI</a> &middot; <a href="assets/docs/paper.pdf">PDF</a></p>
+</dd>
+</dl></section>
+<section class="wrap cv-sec" id="skills" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2>
 <dl>
 <dt>[Area]</dt><dd><strong>[Skill list]</strong><br></dd>
 </dl></section>
-<section class="wrap cv-sec" aria-labelledby="awards"><h2 id="awards">Awards</h2>
+<section class="wrap cv-sec" id="awards" aria-labelledby="awards-h"><h2 id="awards-h">Awards</h2>
 <dl>
 <dt>[Year]</dt><dd><strong>[Award or grant]</strong><br>[Awarding body]</dd>
 </dl></section>
