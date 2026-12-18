@@ -1,10 +1,9 @@
-# one shared style sheet
 /* ---------- Tokens (palette B "Billabong at dawn" + Fraunces/Inter) ---------- */
 :root{
   --bg:#FBF8F2; --deep:#12343B; --euc:#6F8F72; --ochre:#C98A3B; --mist:#DCE6E2;
   --muted:#3F5559; --rule:#D9D3C4;
   --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
-  --wrap:1120px; --pad:clamp(1.25rem,4vw,2.5rem); --gap:clamp(3.5rem,8vw,7rem);
+  --wrap:60rem; --pad:clamp(1.5rem,6vw,4rem); --gap:clamp(3.5rem,8vw,7rem);
 }
 /* NOTE: ochre and eucalypt fail contrast as text on cream. Use them for rules, underlines and fills only. */
 
@@ -73,21 +72,30 @@ figure img{width:100%;height:100%;object-fit:cover}
 .project dt{font-weight:600;margin-top:.6rem}
 .project dd{margin:0;max-width:60ch}
 
-/* ---------- Publications ---------- */
-.year{display:grid;grid-template-columns:7rem 1fr;gap:1rem 2rem;margin-top:var(--gap);padding-top:1.25rem;border-top:2px solid var(--euc)}
-.year h2{font-size:2rem;margin:0}
-.pubs{list-style:none;margin:0;padding:0}
-.pubs li{padding-bottom:1.75rem}
-.pubs .plain{color:var(--muted)}
-.pubs .links{font-size:.95rem}
-
 /* ---------- CV ---------- */
 .cv-sec{margin-top:var(--gap)}
 .cv-sec dl{display:grid;grid-template-columns:8rem 1fr;gap:0 2rem;margin:0;border-left:2px solid var(--euc);padding-left:1.5rem}
 .cv-sec dt{color:var(--muted);font-size:.95rem;padding-top:.15rem}
 .cv-sec dd{margin:0 0 1.6rem}
+.cv-sec dd>p:last-child{margin-bottom:0}
+.cv-sec .plain{color:var(--muted);margin-bottom:.4em}
+.cv-sec .links{font-size:.95rem}
 .btn{display:inline-block;padding:.8rem 1.4rem;background:var(--deep);color:var(--bg);text-decoration:none;font-weight:600}
 .btn:hover{background:#0B2328}
+
+/* ---------- Project subpages ---------- */
+.crumb{font-size:.95rem;color:var(--muted);margin-bottom:1.5rem}
+.keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem 2rem;margin:2rem 0 0;padding-top:1.25rem;border-top:2px solid var(--ochre)}
+.keyfacts dt{font-size:.9rem;color:var(--muted)}
+.keyfacts dd{margin:0;font-weight:600}
+.prose figure{margin:2rem 0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.resources{padding-left:1.2rem;max-width:66ch}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem 2rem;margin-top:var(--gap);padding:2rem 0;border-top:1px solid var(--rule)}
+.pn a{text-decoration:none;max-width:22rem}
+.pn span{display:block;color:var(--muted);font-size:.95rem}
+.pn strong{font:600 1.5rem var(--serif);text-decoration:underline;text-decoration-color:var(--ochre);text-decoration-thickness:2px;text-underline-offset:.15em}
+.pn .fwd{margin-left:auto;text-align:right}
 
 /* ---------- Next-page link ---------- */
 .next{display:block;margin-top:var(--gap);padding:2.5rem 0;border-top:1px solid var(--rule);text-decoration:none}
@@ -110,7 +118,7 @@ figure img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- Small screens ---------- */
 @media (max-width:760px){
-  .about,.project,.routes a,.year,.cv-sec dl{grid-template-columns:1fr}
+  .about,.project,.routes a,.cv-sec dl,.gallery{grid-template-columns:1fr}
   .project:nth-of-type(even) figure{order:0}
   .facts{grid-template-columns:1fr}
   .cv-sec dt{padding-top:0}.cv-sec dd{margin-bottom:1.1rem}
